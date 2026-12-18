@@ -1,0 +1,10 @@
+USE CampusPulse_DW;
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.schemas WHERE name = 'stg')
+    EXEC('CREATE SCHEMA stg');
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.schemas WHERE name = 'etl')
+    EXEC('CREATE SCHEMA etl');
+GO
