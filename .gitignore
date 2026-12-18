@@ -31,3 +31,6 @@ Desktop.ini
 
 # Raw source datasets
 /sources/
+
+# Donnees generees localement
+01_Analyse/donnees_nettoyees/
