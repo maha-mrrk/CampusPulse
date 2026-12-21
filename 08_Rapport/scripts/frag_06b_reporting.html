@@ -1,0 +1,61 @@
+<!-- ============ PARTIE E (suite) : RAPPORT 2 + VERIFICATION ============ -->
+<div class="pb"></div>
+<h3 style="margin-top:0">Rapport 2 &mdash; Résultats par module et assiduité</h3>
+<div class="cols2">
+  <div class="c60">
+    <table class="tbl compact small-tbl">
+      <tr><th style="width:30%">Élément</th><th>Description</th></tr>
+      <tr><td>Fichiers livrés</td><td><span class="mono">Rapport2_Module_Assiduite.prpt</span> (8 821 octets) &rarr; <span class="mono">.pdf</span> (97 078 octets, <b>4 pages</b> A4 portrait, <b>une filière par page</b> : ENER, INDUS, INFO, LOG)</td></tr>
+      <tr><td>Paramètres (listes déroulantes SQL)</td><td><span class="mono">p_filiere</span> : TOUTES, ENER, INDUS, INFO, LOG &middot; <span class="mono">p_semestre</span> : TOUS, S1 &#8594; S5</td></tr>
+      <tr><td>Structure</td><td>Rupture de page avant chaque filière ; bandeau filière ; lignes de groupe <b>Semestre</b> (année universitaire) ; tableau de <b>11 colonnes</b> : Module, Libellé du module, Coef., Eff., Moy. CC, Moy. TP, Moy. exam., Moy. finale, Taux abs., Abs. exam., Taux réussite ; note de bas de rapport sur la dernière page ; en-tête/pied avec numérotation <span class="mono">Page $(PageofPages)</span></td></tr>
+      <tr><td>Graphique</td><td>En pied de groupe filière : barres du <b>taux d'absence par module</b> (20 modules, catégories <span class="mono">ModuleCourt</span> de type <span class="mono">S1_01</span>, collecteur <span class="mono">CategorySetDataCollector</span> avec <span class="mono">resetGroup</span> pour éviter les doublons de somme)</td></tr>
+      <tr><td>Volumétrie</td><td>80 lignes = 4 filières &times; 4 modules &times; 5 semestres ; effectif total 4 800 ; absences 8 687 / séances 72 024 = 12,06 % ; 3 absences à l'examen (statut <span class="mono">ABS</span>)</td></tr>
+      <tr><td class="ok">Vérification</td><td class="ok">80 / 80 lignes conformes au SQL (720 valeurs contrôlées) ; filtre INFO / S4 : 4 / 4 lignes conformes</td></tr>
+    </table>
+    <p class="small" style="font-size:8.1pt; margin-bottom:0"><b>Lecture :</b> le rapport met côte à côte les notes moyennes (CC, TP, examen, finale) et l'assiduité de chaque module. En S5, les colonnes Examen, Finale, Taux de réussite et Abs. exam. affichent <b>n.d.</b> pour les 16 modules (examen non saisi) tandis que CC, TP et taux d'absence sont renseignés. Le filtre INFO / S4 (Figure 6) donne 4 modules, 462 absences pour 3 548 séances (13,02 %) et une moyenne des moyennes finales de 11,55 / 20.</p>
+  </div>
+  <div class="c40">
+    <div class="fig-wrap" style="margin-top:0">
+      <img class="fig bordered" src="file:///C:/CampusPulse/05_Pentaho_Reporting/apercus/R2_page1.png" alt="Rapport 2 — page 1 (ENER)" style="width:100%">
+      <div class="cap"><b>Figure 4</b> &mdash; Rapport 2 exporté en PDF, page 1/4 (filière ENER) : 4 semestres &#215; 4 modules, graphique d'assiduité par module en pied de filière.</div>
+    </div>
+  </div>
+</div>
+
+<div class="cols2" style="margin-top:1mm">
+  <div class="c60">
+    <h3>Vérification SQL vs PDF exporté</h3>
+    <table class="tbl compact small-tbl">
+      <tr><th>Contrôle</th><th class="a-c">Rapport 1</th><th class="a-c">Rapport 2</th></tr>
+      <tr><td>Lignes attendues par la requête SQL</td><td class="a-c">20</td><td class="a-c">80</td></tr>
+      <tr><td>Lignes lues dans le PDF</td><td class="a-c">20</td><td class="a-c">80</td></tr>
+      <tr><td>Lignes conformes (valeur PDF = valeur SQL)</td><td class="a-c ok">20 / 20</td><td class="a-c ok">80 / 80</td></tr>
+      <tr><td>Test de filtre (PDF dédié, Figures 5 et 6)</td><td class="a-c ok">4 / 4 (2025-2026, S3)</td><td class="a-c ok">4 / 4 (INFO, S4)</td></tr>
+      <tr><td>Somme des inscriptions / effectifs</td><td class="a-c">1 200</td><td class="a-c">4 800</td></tr>
+      <tr><td>Modules évalués &middot; modules admis</td><td class="a-c">3 815 &middot; 1 567</td><td class="a-c">&mdash;</td></tr>
+      <tr><td>Absences &middot; séances &middot; taux global</td><td class="a-c">&mdash;</td><td class="a-c">8 687 &middot; 72 024 &middot; 12,06 %</td></tr>
+      <tr><td>Statut <span class="mono">ABS</span> à l'examen</td><td class="a-c">&mdash;</td><td class="a-c">3</td></tr>
+      <tr><td>Valeurs S5 (examen non saisi)</td><td class="a-c">n.d. / 0</td><td class="a-c">n.d. (16 modules)</td></tr>
+      <tr class="total"><td>Résultat global</td><td class="a-c ok">CONFORME</td><td class="a-c ok">CONFORME</td></tr>
+    </table>
+    <div class="img-grid" style="gap:2.4mm; margin:0.8mm 0 0 0; justify-content:flex-start">
+      <div class="cell" style="flex:0 0 31mm"><img src="file:///C:/CampusPulse/05_Pentaho_Reporting/apercus/R2_page2.png" alt="R2 page 2 INDUS" style="width:31mm"><div class="cap" style="font-size:6.9pt">Page 2/4 &mdash; INDUS</div></div>
+      <div class="cell" style="flex:0 0 31mm"><img src="file:///C:/CampusPulse/05_Pentaho_Reporting/apercus/R2_page3.png" alt="R2 page 3 INFO" style="width:31mm"><div class="cap" style="font-size:6.9pt">Page 3/4 &mdash; INFO</div></div>
+      <div class="cell" style="flex:0 0 31mm"><img src="file:///C:/CampusPulse/05_Pentaho_Reporting/apercus/R2_page4.png" alt="R2 page 4 LOG" style="width:31mm"><div class="cap" style="font-size:6.9pt">Page 4/4 &mdash; LOG</div></div>
+    </div>
+    <div class="cap" style="text-align:left; font-size:7.2pt; margin-top:0.6mm">Rapport 2 &mdash; pages 2 à 4 du PDF : une filière par page (INDUS, INFO, LOG), 20 modules et graphique d'assiduité par filière.</div>
+  </div>
+  <div class="c40">
+    <h3>Contrôle technique des bundles <span class="mono">.prpt</span></h3>
+    <ul class="checks small" style="font-size:7.95pt">
+      <li>Driver JDBC SQL Server + URL <span class="mono">CampusPulse_DW</span> (port 1435)</li>
+      <li>Requête SQL embarquée identique au <span class="mono">.sql</span> de référence (comparaison stricte)</li>
+      <li>2 paramètres <span class="mono">list-parameter</span> à listes déroulantes SQL</li>
+      <li>Graphique à barres natif <span class="mono">BarChartExpression</span></li>
+      <li>Numérotation <span class="mono">Page $(PageofPages)</span> dans <span class="mono">styles.xml</span></li>
+      <li><span class="mono">dataschema</span> vide : aucun champ alimenté manuellement</li>
+      <li>Aucun fichier de données embarqué (CSV/XLS/JSON/SQLite)</li>
+      <li>Bundles = uniquement des définitions XML (layout, styles, SQL, paramètres)</li>
+    </ul>
+  </div>
+</div>

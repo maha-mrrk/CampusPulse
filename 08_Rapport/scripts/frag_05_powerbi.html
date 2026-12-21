@@ -1,0 +1,87 @@
+<!-- ============ PARTIE D : POWER BI ============ -->
+<div class="pb"></div>
+<div class="sec-head">
+  <div class="sec-num">6</div>
+  <div class="sec-titles">
+    <div class="sec-eyebrow">Partie D &middot; Restitution OLAP</div>
+    <div class="sec-title">Analyse décisionnelle avec Power BI</div>
+  </div>
+</div>
+<p>Power BI Desktop est connecté au DW par les <b>vues SQL</b> <span class="mono">dbo.vw_DimFiliere</span>, <span class="mono">vw_DimEtudiant</span>, <span class="mono">vw_DimModule</span>, <span class="mono">vw_DimPeriode</span>, <span class="mono">vw_FactInscription</span>, <span class="mono">vw_FactResultatModule</span> et <span class="mono">vw_MoyenneSemestre</span> (source <span class="mono">localhost,1435 / CampusPulse_DW</span>, mode Import). Le fichier livré est <span class="mono">04_PowerBI/CampusPulse.pbix</span>.</p>
+
+<div class="fig-wrap">
+  <img class="fig bordered" src="file:///C:/CampusPulse/04_PowerBI/modele_relation.png" alt="Modèle relationnel Power BI" style="width:146mm">
+  <div class="cap"><b>Figure 1</b> &mdash; Modèle sémantique Power BI : les 4 dimensions et la vue de faits <span class="mono">vw_FactResultatModule</span>, <span class="mono">vw_FactInscription</span> et <span class="mono">vw_MoyenneSemestre</span>, reliées en 1 &#8594; * à sens unique.</div>
+</div>
+
+<div class="cols2">
+  <div class="c60">
+    <h3>Relations et hiérarchies</h3>
+    <ul class="small" style="font-size:8.3pt; margin-bottom:1.5mm">
+      <li><b>7 relations 1 &#8594; *</b> à filtre unique : chaque dimension (<span class="mono">EtudiantKey</span>, <span class="mono">FiliereKey</span>, <span class="mono">ModuleKey</span>, <span class="mono">PeriodeKey</span>) filtre les deux faits ; les clés techniques (<span class="mono">*Key</span>) sont masquées dans la vue rapport.</li>
+      <li><b>H1 &laquo; Filière / Module &raquo;</b> : <span class="mono">NomFiliere &#8594; CodeSemestre &#8594; CodeModule</span> (drill-down du taux de réussite par module).</li>
+      <li><b>H2 &laquo; Temps académique &raquo;</b> : <span class="mono">AnneeUniversitaire &#8594; CodeSemestre &#8594; CodePeriode</span> (navigation S1 &#8594; S5).</li>
+    </ul>
+  </div>
+  <div class="c40">
+    <div class="img-grid" style="margin-top:1mm">
+      <div class="cell"><img src="file:///C:/CampusPulse/04_PowerBI/hierarchie_filiere_module.png" alt="Hiérarchie Filière / Module"><div class="cap" style="font-size:7pt">H1 &mdash; Filière / Module</div></div>
+      <div class="cell"><img src="file:///C:/CampusPulse/04_PowerBI/hierarchie_temps.png" alt="Hiérarchie Temps"><div class="cap" style="font-size:7pt">H2 &mdash; Temps académique</div></div>
+    </div>
+  </div>
+</div>
+
+<h3>Mesures DAX (table <span class="mono">Mesures</span>)</h3>
+<pre class="code">Nb Inscriptions        = DISTINCTCOUNT(vw_FactInscription[IDInscriptionSource])
+Nb Etudiants           = DISTINCTCOUNT(vw_FactResultatModule[CodeEtudiant])
+Nb Resultats Module    = COUNTROWS(vw_FactResultatModule)
+Moyenne Note Finale    = AVERAGE(vw_FactResultatModule[NoteFinaleModule])      -- NULL ignores : S5 non evaluée
+Moyenne CC / TP / Examen = AVERAGE(vw_FactResultatModule[NoteCC]) / [NoteTP] / [NoteExamen]
+Taux Absence           = DIVIDE(SUM(vw_FactResultatModule[NbAbsences]), SUM(vw_FactResultatModule[NbSeances]))
+Nb Modules Evalues     = CALCULATE(COUNTROWS(vw_FactResultatModule), NOT ISBLANK(vw_FactResultatModule[NoteFinaleModule]))
+Nb Modules Admis       = CALCULATE(COUNTROWS(vw_FactResultatModule), vw_FactResultatModule[NoteFinaleModule] &gt;= 12)
+Taux Reussite Module   = DIVIDE([Nb Modules Admis], [Nb Modules Evalues])
+Moyenne Semestre Ponderee = DIVIDE( SUMX(vw_FactResultatModule, vw_FactResultatModule[NoteFinaleModule] * RELATED(vw_DimModule[Coefficient])),
+                                    SUMX(FILTER(vw_FactResultatModule, NOT ISBLANK(vw_FactResultatModule[NoteFinaleModule])), RELATED(vw_DimModule[Coefficient])) )</pre>
+
+<div class="pb"></div>
+<div class="fig-wrap" style="margin-top:0">
+  <img class="fig bordered" src="file:///C:/CampusPulse/04_PowerBI/vue_globale.png" alt="Dashboard Power BI — Vue globale" style="width:166mm">
+  <div class="cap"><b>Figure 2</b> &mdash; Page &laquo; Vue globale &raquo; du dashboard : 4 cartes KPI, taux de réussite par filière, moyenne finale par année/semestre (histogramme) et par semestre (courbe), répartition des résultats par statut d'examen, matrice croisée Filière &times; Semestre, filtres <span class="mono">AnneeUniversitaire</span> et <span class="mono">NomFiliere</span>.</div>
+</div>
+
+<div class="cols2">
+  <div class="c60">
+    <h3>Vérification des chiffres (SQL de référence vs dashboard)</h3>
+    <table class="tbl compact">
+      <tr><th>Semestre</th><th class="a-r">Étudiants</th><th class="a-r">Admis (moy. &#8805; 12)</th><th class="a-r">Moy. des moyennes</th><th class="a-r">Taux d'admission</th></tr>
+      <tr><td>S1 &mdash; 2024-2025</td><td class="a-r">240</td><td class="a-r">85</td><td class="a-r">10,98</td><td class="a-r">35,42 %</td></tr>
+      <tr><td>S2 &mdash; 2024-2025</td><td class="a-r">240</td><td class="a-r">89</td><td class="a-r">11,14</td><td class="a-r">37,08 %</td></tr>
+      <tr><td>S3 &mdash; 2025-2026</td><td class="a-r">240</td><td class="a-r">102</td><td class="a-r">11,38</td><td class="a-r">42,50 %</td></tr>
+      <tr><td>S4 &mdash; 2025-2026</td><td class="a-r">240</td><td class="a-r">97</td><td class="a-r">11,48</td><td class="a-r">40,42 %</td></tr>
+      <tr><td>S5 &mdash; 2026-2027</td><td class="a-r">240</td><td class="a-r">0</td><td class="a-r">NULL (en cours)</td><td class="a-r">&mdash;</td></tr>
+    </table>
+    <p class="small muted" style="margin-top:-1mm">Source : <span class="mono">vw_MoyenneSemestre</span> (moyenne pondérée par coefficients, 240 étudiants par semestre ; 240 valeurs NULL en S5).</p>
+  </div>
+  <div class="c40">
+    <h3>Lecture et réconciliation</h3>
+    <p class="small" style="font-size:8.15pt; text-align:left">Les cartes du dashboard affichent <b>1,2K inscriptions</b>, <b>240 étudiants</b>, <b>moyenne finale 11,24</b> et <b>taux d'absence 12,06 %</b> = 8 687 / 72 024, identiques aux contrôles SQL du DW. La matrice de la Figure 2 reprend semestre par semestre les moyennes finales et taux d'absence du rapport 1 (Figure 3) : S1 ENER 11,56 / 11,97 %, S4 LOG 11,58 / 10,75 %. La courbe S1 &#8594; S4 montre une progression régulière de la moyenne des moyennes (10,98 &#8594; 11,48) ; S5 est vide (examen non saisi) et le donut des statuts d'examen indique 79,85 % NOTE, 20,08 % vide, 0,06 % ABS.</p>
+  </div>
+</div>
+
+<h3>Analyse des tendances et des écarts (Partie D)</h3>
+<div class="cols2">
+  <div>
+    <ul class="small" style="font-size:8.15pt; margin-bottom:0">
+      <li><b>Tendance semestrielle</b> : la moyenne des moyennes progresse de S1 (10,98) à S4 (11,48), soit +0,50 point ; le taux d'admission passe de 35,42 % à 40,42 % (pic à 42,50 % en S3). Les taux d'absence restent stables autour de 12 % (12,82 &middot; 12,51 &middot; 11,64 &middot; 12,21 % ; S5 partiel 11,13 %).</li>
+      <li><b>Écarts entre filières</b> : ENER domine toutes les périodes (moyenne finale 11,74 ; taux de réussite module 47,37 %), devant LOG (11,36 ; 42,33 %), INFO (11,11 ; 39,41 %) et INDUS (10,75 ; 35,21 %), soit un écart de 0,99 point entre ENER et INDUS. INDUS concentre aussi le taux d'absence le plus élevé (13,08 % contre 11,14 % pour ENER).</li>
+    </ul>
+  </div>
+  <div>
+    <ul class="small" style="font-size:8.15pt; margin-bottom:0">
+      <li><b>Modules en tête / en difficulté</b> : meilleure moyenne finale pour <i>Qualité</i> (ENER, S4 : 12,21 ; réussite 53,33 %) ; plus faibles pour <i>Communication professionnelle</i> (INDUS, S1 : 10,17 ; réussite 26,67 %) et <i>Méthodologie</i> (INDUS, S1 : 10,23).</li>
+      <li><b>Assiduité</b> : taux d'absence les plus élevés en <i>Bases de données</i> (INDUS, S2 : 15,54 %, 142 absences) et <i>Mathématiques appliquées</i> (INDUS, S1 : 15,14 %) ; les plus faibles en <i>Management</i> (ENER, S5 : 7,97 %) et <i>Analyse prédictive</i> (LOG, S5 : 9,22 %).</li>
+      <li><b>Population</b> : 240 étudiants, majoritairement issus de Sciences physiques (87) et Sciences mathématiques (75), puis Sciences techniques (48) et Sciences économiques (30) ; villes les plus représentées : Casablanca (39), Meknès (37), Oujda et Kénitra (31 chacune).</li>
+    </ul>
+  </div>
+</div>

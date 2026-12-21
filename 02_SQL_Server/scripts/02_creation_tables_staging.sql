@@ -1,4 +1,7 @@
 
+USE CampusPulse_DW;
+GO
+
 CREATE TABLE stg.Filieres (
     CodeFiliere NVARCHAR(100),
     NomFiliere NVARCHAR(200),

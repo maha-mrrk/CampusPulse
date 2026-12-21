@@ -1,0 +1,5 @@
+﻿Modele,Accuracy,Precision_Admis,Recall_Admis,F1_Admis,Precision_NonAdmis,Recall_NonAdmis,F1_NonAdmis
+Baseline_majorite,0.5958,0.0,0.0,0.0,0.5958,1.0,0.7467
+DecisionTree,0.9333,0.9175,0.9175,0.9175,0.9441,0.9441,0.9441
+RandomForest,0.9333,0.9355,0.8969,0.9158,0.932,0.958,0.9448
+LogisticRegression,0.9333,0.9263,0.9072,0.9167,0.9379,0.951,0.9444

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>fact_inscription</name>
+    <description>Chargement FactInscription depuis staging avec lookups dimensions</description>
+    <extended_description/>
+    <trans_version/>
+    <trans_type>Normal</trans_type>
+    <directory>/</directory>
+    <parameters></parameters>
+    <log>
+      <trans-log-table><connection/><schema/><table/><size_limit_lines/><interval/><timeout_days/><field><id>ID_BATCH</id><enabled>Y</enabled><name>ID_BATCH</name></field><field><id>CHANNEL_ID</id><enabled>Y</enabled><name>CHANNEL_ID</name></field><field><id>TRANSNAME</id><enabled>Y</enabled><name>TRANSNAME</name></field><field><id>STATUS</id><enabled>Y</enabled><name>STATUS</name></field><field><id>LINES_READ</id><enabled>Y</enabled><name>LINES_READ</name></field><field><id>LINES_WRITTEN</id><enabled>Y</enabled><name>LINES_WRITTEN</name></field><field><id>LINES_UPDATED</id><enabled>Y</enabled><name>LINES_UPDATED</name></field><field><id>LINES_INPUT</id><enabled>Y</enabled><name>LINES_INPUT</name></field><field><id>LINES_OUTPUT</id><enabled>Y</enabled><name>LINES_OUTPUT</name></field><field><id>LINES_REJECTED</id><enabled>Y</enabled><name>LINES_REJECTED</name></field><field><id>ERRORS</id><enabled>Y</enabled><name>ERRORS</name></field><field><id>STARTDATE</id><enabled>Y</enabled><name>STARTDATE</name></field><field><id>ENDDATE</id><enabled>Y</enabled><name>ENDDATE</name></field><field><id>LOGDATE</id><enabled>Y</enabled><name>LOGDATE</name></field><field><id>DEPDATE</id><enabled>Y</enabled><name>DEPDATE</name></field><field><id>REPLAYDATE</id><enabled>Y</enabled><name>REPLAYDATE</name></field><field><id>LOG_FIELD</id><enabled>Y</enabled><name>LOG_FIELD</name></field></trans-log-table>
+      <perf-log-table><connection/><schema/><table/><interval/><timeout_days/><field><id>ID_BATCH</id><enabled>Y</enabled><name>ID_BATCH</name></field></perf-log-table>
+      <channel-log-table><connection/><schema/><table/><timeout_days/><field><id>ID_BATCH</id><enabled>Y</enabled><name>ID_BATCH</name></field></channel-log-table>
+      <step-log-table><connection/><schema/><table/><timeout_days/><field><id>ID_BATCH</id><enabled>Y</enabled><name>ID_BATCH</name></field></step-log-table>
+    </log>
+    <maxdate><connection/><table/><field/><offset>0.0</offset><maxdiff>0.0</maxdiff></maxdate>
+    <size_rowset>10000</size_rowset>
+    <sleep_time_empty>50</sleep_time_empty><sleep_time_full>50</sleep_time_full>
+    <unique_connections>N</unique_connections>
+    <feedback_shown>Y</feedback_shown><feedback_size>50000</feedback_size>
+    <using_thread_priorities>Y</using_thread_priorities>
+    <shared_objects_file/>
+    <capture_step_performance>N</capture_step_performance>
+    <dependencies></dependencies>
+    <partitionschemas></partitionschemas>
+    <slaveservers></slaveservers>
+    <clusterschemas></clusterschemas>
+    <created_user>-</created_user><created_date>2026/12/19 00:00:00.000</created_date>
+    <modified_user>-</modified_user><modified_date>2026/12/19 00:00:00.000</modified_date>
+  </info>
+  <connection>
+    <name>CampusPulse_SQL2022</name>
+    <server>localhost</server>
+    <type>GENERIC</type>
+    <access>Native</access>
+    <database>CampusPulse_DW</database>
+    <port>1435</port>
+    <username/>
+    <password>Encrypted </password>
+    <servername/>
+    <data_tablespace/>
+    <index_tablespace/>
+    <attributes>
+      <attribute><code>CUSTOM_DRIVER_CLASS</code><attribute>com.microsoft.sqlserver.jdbc.SQLServerDriver</attribute></attribute>
+      <attribute><code>CUSTOM_URL</code><attribute>jdbc:sqlserver://localhost:1435;databaseName=CampusPulse_DW;encrypt=true;trustServerCertificate=true;integratedSecurity=true</attribute></attribute>
+      <attribute><code>FORCE_IDENTIFIERS_TO_LOWERCASE</code><attribute>N</attribute></attribute>
+      <attribute><code>FORCE_IDENTIFIERS_TO_UPPERCASE</code><attribute>N</attribute></attribute>
+      <attribute><code>IS_CLUSTERED</code><attribute>N</attribute></attribute>
+      <attribute><code>PRESERVE_RESERVED_WORD_CASE</code><attribute>Y</attribute></attribute>
+      <attribute><code>QUOTE_ALL_FIELDS</code><attribute>N</attribute></attribute>
+      <attribute><code>SUPPORTS_BOOLEAN_DATA_TYPE</code><attribute>Y</attribute></attribute>
+      <attribute><code>SUPPORTS_TIMESTAMP_DATA_TYPE</code><attribute>Y</attribute></attribute>
+    </attributes>
+  </connection>
+  <order>
+    <hop><from>Lire stg.Inscriptions</from><to>Filter Valide</to><enabled>Y</enabled></hop>    <hop><from>Filter Valide</from><to>Upsert FactInscription</to><enabled>Y</enabled></hop>    <hop><from>Filter Valide</from><to>Prep Rejet</to><enabled>Y</enabled></hop>    <hop><from>Prep Rejet</from><to>Rejet FactInscription</to><enabled>Y</enabled></hop>
+  </order>
+  <step>
+    <name>Lire stg.Inscriptions</name>
+    <type>TableInput</type>
+    <description/>
+    <distribute>Y</distribute><custom_distribution/><copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>CampusPulse_SQL2022</connection>
+    <sql>
+SELECT
+  LTRIM(RTRIM(i.IDInscription)) AS IDInscriptionSource,
+  e.EtudiantKey,
+  f.FiliereKey,
+  p.PeriodeKey,
+  TRY_CONVERT(date, NULLIF(LTRIM(RTRIM(i.DateInscription)),'')) AS DateInscription,
+  LTRIM(RTRIM(i.StatutInscription)) AS StatutInscription,
+  CAST(1 AS INT) AS NombreInscriptions,
+  CASE WHEN e.EtudiantKey IS NULL THEN 'ETUDIANT_INCONNU'
+       WHEN p.PeriodeKey IS NULL THEN 'PERIODE_INCONNUE'
+       WHEN f.FiliereKey IS NULL THEN 'FILIERE_INCONNUE'
+       ELSE 'OK' END AS MotifRejet,
+  LTRIM(RTRIM(i.CodeEtudiant)) AS CleSource,
+  CAST('FactInscription' AS NVARCHAR(200)) AS NomSource
+FROM stg.Inscriptions i
+LEFT JOIN dbo.DimEtudiant e ON LTRIM(RTRIM(e.CodeEtudiant)) = LTRIM(RTRIM(i.CodeEtudiant))
+LEFT JOIN dbo.DimFiliere f  ON LTRIM(RTRIM(f.CodeFiliere))  = LTRIM(RTRIM(e.CodeFiliere))
+LEFT JOIN dbo.DimPeriode p  ON LTRIM(RTRIM(p.CodePeriode))  = LTRIM(RTRIM(i.CodePeriode))
+</sql>
+    <limit>0</limit>
+    <lookup/>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>80</xloc><yloc>120</yloc><draw>Y</draw></GUI>
+  </step>  <step>
+    <name>Filter Valide</name>
+    <type>FilterRows</type>
+    <description/>
+    <distribute>Y</distribute><custom_distribution/><copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <send_true_to>Upsert FactInscription</send_true_to>
+    <send_false_to>Prep Rejet</send_false_to>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <leftvalue>MotifRejet</leftvalue>
+        <function>=</function>
+        <rightvalue/>
+        <value><name>constant</name><type>String</type><text>OK</text><length>-1</length><precision>-1</precision><isnull>N</isnull><mask/></value>
+      </condition>
+    </compare>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>320</xloc><yloc>120</yloc><draw>Y</draw></GUI>
+  </step>  <step>
+    <name>Upsert FactInscription</name>
+    <type>InsertUpdate</type>
+    <description/>
+    <distribute>Y</distribute><custom_distribution/><copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>CampusPulse_SQL2022</connection>
+    <commit>1000</commit>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>dbo</schema>
+      <table>FactInscription</table>
+      <key><name>IDInscriptionSource</name><field>IDInscriptionSource</field><condition>=</condition><name2/></key>
+      <value><name>IDInscriptionSource</name><rename>IDInscriptionSource</rename><update>N</update></value><value><name>EtudiantKey</name><rename>EtudiantKey</rename><update>Y</update></value><value><name>FiliereKey</name><rename>FiliereKey</rename><update>Y</update></value><value><name>PeriodeKey</name><rename>PeriodeKey</rename><update>Y</update></value><value><name>DateInscription</name><rename>DateInscription</rename><update>Y</update></value><value><name>StatutInscription</name><rename>StatutInscription</rename><update>Y</update></value><value><name>NombreInscriptions</name><rename>NombreInscriptions</rename><update>Y</update></value>
+    </lookup>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>560</xloc><yloc>80</yloc><draw>Y</draw></GUI>
+  </step>  <step>
+    <name>Prep Rejet</name>
+    <type>SelectValues</type>
+    <description/>
+    <distribute>Y</distribute><custom_distribution/><copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <fields><field><name>NomSource</name></field><field><name>CleSource</name></field><field><name>MotifRejet</name><rename>Champ</rename></field><field><name>MotifRejet</name><rename>Valeur</rename></field><field><name>MotifRejet</name></field><select_unspecified>N</select_unspecified></fields>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>560</xloc><yloc>200</yloc><draw>Y</draw></GUI>
+  </step>  <step>
+    <name>Rejet FactInscription</name>
+    <type>TableOutput</type>
+    <description/>
+    <distribute>Y</distribute><custom_distribution/><copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>CampusPulse_SQL2022</connection>
+    <schema>etl</schema>
+    <table>Rejets</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <fields><field><column_name>NomSource</column_name><stream_name>NomSource</stream_name></field><field><column_name>CleSource</column_name><stream_name>CleSource</stream_name></field><field><column_name>Champ</column_name><stream_name>Champ</stream_name></field><field><column_name>Valeur</column_name><stream_name>Valeur</stream_name></field><field><column_name>MotifRejet</column_name><stream_name>MotifRejet</stream_name></field></fields>
+    <cluster_schema/>
+    <remotesteps><input></input><output></output></remotesteps>
+    <GUI><xloc>780</xloc><yloc>200</yloc><draw>Y</draw></GUI>
+  </step>
+  <step_error_handling></step_error_handling>
+  <slave-step-copy-partition-distribution></slave-step-copy-partition-distribution>
+  <slave_transformation>N</slave_transformation>
+</transformation>

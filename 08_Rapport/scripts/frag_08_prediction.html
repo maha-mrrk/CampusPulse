@@ -1,0 +1,70 @@
+<!-- ============ PARTIE G : PREDICTION S5 + REINTEGRATION ============ -->
+<div class="pb"></div>
+<div class="sec-head">
+  <div class="sec-num">9</div>
+  <div class="sec-titles">
+    <div class="sec-eyebrow">Partie G &middot; Exploitation</div>
+    <div class="sec-title">Prédiction du semestre S5 et réintégration dans le DW</div>
+  </div>
+</div>
+<p>Le modèle retenu est ré-entraîné sur <b>tout l'historique labellisé S1&#8211;S4 (960 inscriptions)</b>, puis appliqué aux <b>240 inscriptions du semestre S5</b> (2026-2027, <span class="mono">En_cours</span>), à partir des seules informations disponibles avant l'examen final : profil, assiduité, CC et TP. Le fichier <span class="mono">06_DataMining/predictions_S5.csv</span> contient une ligne par inscription S5 avec <span class="mono">Classe_Predite</span> (Admis / Non admis), <span class="mono">Score_Confiance</span>, <span class="mono">Modele = RandomForest_v1</span>, <span class="mono">Date_Prediction = 2026-12-19</span>, <span class="mono">Periode_Reference_Train = S1-S4 (2024-2025, 2025-2026)</span> et le commentaire &laquo;&nbsp;Prédiction fictive &ndash; ne pas utiliser pour décision individuelle réelle&nbsp;&raquo;.</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">240</div><div class="l">inscriptions S5<br>prédites</div></div>
+  <div class="kpi green"><div class="v">119</div><div class="l">Admis prédits<br>(49,6 %)</div></div>
+  <div class="kpi"><div class="v">121</div><div class="l">Non admis prédits<br>(50,4 %)</div></div>
+  <div class="kpi teal"><div class="v">0,881</div><div class="l">confiance moyenne<br>(0,503 &#8211; 0,991)</div></div>
+  <div class="kpi gold"><div class="v">152</div><div class="l">prédictions avec<br>confiance &#8805; 0,90</div></div>
+</div>
+
+<div class="fig-wrap">
+  <img class="fig" src="file:///C:/CampusPulse/08_Rapport/figures/fig_pred.png" alt="Prédictions S5 par filière et distribution de la confiance" style="width:176mm">
+  <div class="cap"><b>Figure 8</b> &mdash; À gauche : répartition des 240 prédictions S5 (Admis / Non admis) par filière, 60 inscriptions par filière. À droite : distribution du score de confiance du modèle.</div>
+</div>
+
+<div class="cols2">
+  <div class="c60">
+    <h3>Répartition des prédictions S5</h3>
+    <table class="tbl compact small-tbl">
+      <tr><th>Filière</th><th class="a-r">Inscriptions</th><th class="a-r">Admis</th><th class="a-r">Non admis</th><th class="a-r">% Admis prédit</th><th class="a-r">Confiance moy.</th></tr>
+      <tr><td>ENER</td><td class="a-r">60</td><td class="a-r">37</td><td class="a-r">23</td><td class="a-r">61,67 %</td><td class="a-r">0,8793</td></tr>
+      <tr><td>INDUS</td><td class="a-r">60</td><td class="a-r">24</td><td class="a-r">36</td><td class="a-r">40,00 %</td><td class="a-r">0,8819</td></tr>
+      <tr><td>INFO</td><td class="a-r">60</td><td class="a-r">27</td><td class="a-r">33</td><td class="a-r">45,00 %</td><td class="a-r">0,8661</td></tr>
+      <tr><td>LOG</td><td class="a-r">60</td><td class="a-r">31</td><td class="a-r">29</td><td class="a-r">51,67 %</td><td class="a-r">0,8971</td></tr>
+      <tr class="total"><td>Total S5</td><td class="a-r">240</td><td class="a-r">119</td><td class="a-r">121</td><td class="a-r">49,58 %</td><td class="a-r">0,8811</td></tr>
+    </table>
+  </div>
+  <div class="c40">
+    <h3>Distribution du score de confiance</h3>
+    <table class="tbl compact small-tbl">
+      <tr><th>Tranche de confiance</th><th class="a-r">Inscriptions</th><th class="a-r">Part</th></tr>
+      <tr><td>&#8805; 0,90</td><td class="a-r">152</td><td class="a-r">63,3 %</td></tr>
+      <tr><td>0,80 &#8211; 0,90</td><td class="a-r">38</td><td class="a-r">15,8 %</td></tr>
+      <tr><td>0,70 &#8211; 0,80</td><td class="a-r">21</td><td class="a-r">8,8 %</td></tr>
+      <tr><td>0,60 &#8211; 0,70</td><td class="a-r">17</td><td class="a-r">7,1 %</td></tr>
+      <tr><td>&lt; 0,60</td><td class="a-r">12</td><td class="a-r">5,0 %</td></tr>
+      <tr class="total"><td>Total</td><td class="a-r">240</td><td class="a-r">100 %</td></tr>
+    </table>
+  </div>
+</div>
+
+<h3>Réintégration des prédictions dans le Data Warehouse</h3>
+<div class="cols2">
+  <div class="c60">
+    <p class="small" style="font-size:8.15pt; text-align:left; margin-bottom:0">La transformation PDI <span class="mono">03_Pentaho_ETL/load_predictions_s5.ktr</span> lit <span class="mono">predictions_S5.csv</span> (<span class="mono">CSV Predictions</span>) et charge la table <span class="mono">dbo.FactPredictionResultat</span> (<span class="mono">Table Output Predictions</span>, troncature puis insertion) : le flux est rejouable sans doublon. Le DW conserve l'<b>observé</b> (faits <span class="mono">FactInscription</span>, <span class="mono">FactResultatModule</span>) et le <b>prédit</b> (table dédiée <span class="mono">FactPredictionResultat</span> : classe, score, modèle, date, période de référence), sans jamais écraser les valeurs observées.</p>
+  </div>
+  <div class="c40">
+    <div class="proof" style="margin-top:0"><b>Contrôle SQL après chargement</b> : <b>240</b> lignes dans <span class="mono">dbo.FactPredictionResultat</span> &middot; <b>240</b> inscriptions distinctes &middot; <b>119</b> Admis / <b>121</b> Non admis &middot; confiance de 0,5034 à 0,9908 (moyenne 0,8811) &middot; un seul modèle (<span class="mono">RandomForest_v1</span>) &middot; date unique 2026-12-19.</div>
+  </div>
+</div>
+
+<table class="tbl compact small-tbl">
+  <tr><th>Extrait de <span class="mono">dbo.FactPredictionResultat</span> (5 lignes sur 240)</th><th>Étudiant</th><th>Filière</th><th>Période</th><th>Classe prédite</th><th class="a-r">Score de confiance</th><th>Modèle</th><th>Date</th></tr>
+  <tr><td class="mono nowrap">INS_P2627S5_0001</td><td>ET0001</td><td>INFO</td><td>P2627S5</td><td class="nowrap">Non admis</td><td class="a-r">0,9375</td><td class="nowrap">RandomForest_v1</td><td class="nowrap">2026-12-19</td></tr>
+  <tr><td class="mono nowrap">INS_P2627S5_0002</td><td>ET0002</td><td>INDUS</td><td>P2627S5</td><td class="nowrap">Admis</td><td class="a-r">0,9329</td><td class="nowrap">RandomForest_v1</td><td class="nowrap">2026-12-19</td></tr>
+  <tr><td class="mono nowrap">INS_P2627S5_0003</td><td>ET0003</td><td>LOG</td><td>P2627S5</td><td class="nowrap">Admis</td><td class="a-r">0,6330</td><td class="nowrap">RandomForest_v1</td><td class="nowrap">2026-12-19</td></tr>
+  <tr><td class="mono nowrap">INS_P2627S5_0004</td><td>ET0004</td><td>ENER</td><td>P2627S5</td><td class="nowrap">Non admis</td><td class="a-r">0,9731</td><td class="nowrap">RandomForest_v1</td><td class="nowrap">2026-12-19</td></tr>
+  <tr><td class="mono nowrap">INS_P2627S5_0005</td><td>ET0005</td><td>INFO</td><td>P2627S5</td><td class="nowrap">Admis</td><td class="a-r">0,8768</td><td class="nowrap">RandomForest_v1</td><td class="nowrap">2026-12-19</td></tr>
+</table>
+
+<div class="warn"><b>Extension optionnelle du CDC non réalisée :</b> la prédiction par <b>régression numérique</b> de la moyenne finale (estimation d'une valeur continue plutôt qu'une classe) n'a pas été développée ; seule la classification binaire Admis / Non admis (Parties F et G) est livrée. <b>Rappel :</b> S5 n'a pas de vérité terrain (examen non saisi) ; ces prédictions sont fictives et ne doivent pas fonder de décision individuelle.</div>

@@ -1,0 +1,70 @@
+<!-- ============ PARTIE F : DATA MINING ============ -->
+<div class="pb"></div>
+<div class="sec-head">
+  <div class="sec-num">8</div>
+  <div class="sec-titles">
+    <div class="sec-eyebrow">Partie F &middot; Data Mining</div>
+    <div class="sec-title">Classification supervisée &mdash; prédire la décision semestrielle</div>
+  </div>
+</div>
+<p>L'objectif de la Partie F est de prédire, <b>avant la fin du semestre</b>, si un étudiant sera <b>Admis</b> (moyenne semestrielle pondérée &#8805; 12) ou <b>Non admis</b>. Le script <span class="mono">06_DataMining/campuspulse_ml.py</span> lit le DW, construit le jeu d'apprentissage, compare quatre modèles et sérialise les résultats (<span class="mono">comparaison_modeles.csv</span>, <span class="mono">confusion_matrix_test_S4.csv</span>, <span class="mono">predictions_S5.csv</span>, <span class="mono">resume_ml.json</span>).</p>
+
+<div class="cols2">
+  <div class="c60">
+    <h3>Unité statistique et variable cible</h3>
+    <ul class="small" style="font-size:8.3pt">
+      <li><b>Unité statistique / grain</b> : l'<b>inscription</b> (étudiant &times; période/semestre), soit <b>1 ligne = 1 <span class="mono">IDInscriptionSource</span></b>. Justification : la décision académique est portée au niveau du semestre ; les features (CC, TP, assiduité) sont agrégées par inscription depuis les résultats module, et S5 est disponible au même grain (240 inscriptions).</li>
+      <li><b>Jeu de données</b> : historique labellisé <b>S1&#8211;S4 = 960 inscriptions</b> (semestres clôturés) ; jeu à prédire <b>S5 = 240 inscriptions</b> (2026-2027, en cours).</li>
+      <li><b>Label</b> : <span class="mono">Classe = 'Admis'</span> si la moyenne semestrielle pondérée par coefficients &#8805; 12, sinon <span class="mono">'Non admis'</span>. Répartition historique : S1 85 / 155, S2 89 / 151, S3 102 / 138, S4 97 / 143 (Admis / Non admis), soit 373 / 587 au total. <b>La cible n'est jamais une feature.</b></li>
+    </ul>
+  </div>
+  <div class="c40">
+    <h3>Protocole d'évaluation temporel</h3>
+    <ul class="small" style="font-size:8.3pt">
+      <li><b>Train = S1 + S2 + S3</b> : 720 inscriptions (périodes antérieures).</li>
+      <li><b>Test = S4</b> : 240 inscriptions (période postérieure).</li>
+      <li>Ce découpage chronologique simule un déploiement réel (apprendre du passé, évaluer sur le futur) ; aucun split aléatoire n'est utilisé comme référence.</li>
+      <li>Le modèle final est ensuite <b>ré-entraîné sur S1&#8211;S4 (960)</b> pour prédire S5.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="cols2">
+  <div class="c60">
+    <h3>Features autorisées avant fin de semestre (aucune fuite)</h3>
+    <p class="small" style="font-size:8.25pt; margin-bottom:1.2mm"><b>Utilisées (14)</b> : profil <span class="mono">TypeBac</span>, <span class="mono">Ville</span>, <span class="mono">CodeFiliere</span>, <span class="mono">CodeSemestre</span> &middot; assiduité agrégée <span class="mono">TotalAbsences</span>, <span class="mono">TotalSeances</span>, <span class="mono">TauxAbsence</span> &middot; contrôle continu et TP <span class="mono">MoyCC</span>, <span class="mono">MoyTP</span>, <span class="mono">NbAbsCC</span>, <span class="mono">NbAbsTP</span>, <span class="mono">NbCCManquant</span>, <span class="mono">NbTPManquant</span>, <span class="mono">NbModules</span>.</p>
+    <p class="small" style="font-size:8.25pt; margin-bottom:1.2mm"><b>Exclues</b> (fuite de fin de semestre) : <span class="mono">NoteExamen</span>, <span class="mono">NoteFinaleModule</span>, <span class="mono">MoyenneSemestrePonderee</span>, la décision finale et <span class="mono">NbModulesSansFinale</span>.</p>
+  </div>
+  <div class="c40">
+    <h3>Prétraitement</h3>
+    <p class="small" style="font-size:8.25pt">Numériques : imputation par la médiane. Catégorielles : imputation par le mode + <span class="mono">OneHotEncoder(handle_unknown='ignore')</span>. Pipeline <span class="mono">scikit-learn</span> (colonnes numériques / catégorielles).</p>
+  </div>
+</div>
+
+<h3>Comparaison des modèles sur le test temporel S4 (n = 240)</h3>
+<table class="tbl compact">
+  <tr>
+    <th>Modèle</th><th class="a-r">Accuracy</th>
+    <th class="a-r">Précision Admis</th><th class="a-r">Rappel Admis</th><th class="a-r">F1 Admis</th>
+    <th class="a-r">Précision Non admis</th><th class="a-r">Rappel Non admis</th><th class="a-r">F1 Non admis</th>
+  </tr>
+  <tr><td>Baseline_majorite (classe majoritaire)</td><td class="a-r">0,5958</td><td class="a-r">0,0000</td><td class="a-r">0,0000</td><td class="a-r">0,0000</td><td class="a-r">0,5958</td><td class="a-r">1,0000</td><td class="a-r">0,7467</td></tr>
+  <tr><td>DecisionTree</td><td class="a-r">0,9333</td><td class="a-r">0,9175</td><td class="a-r">0,9175</td><td class="a-r">0,9175</td><td class="a-r">0,9441</td><td class="a-r">0,9441</td><td class="a-r">0,9441</td></tr>
+  <tr><td><b>RandomForest</b> &#9733; retenu (<span class="mono">RandomForest_v1</span>)</td><td class="a-r"><b>0,9333</b></td><td class="a-r">0,9355</td><td class="a-r">0,8969</td><td class="a-r">0,9158</td><td class="a-r">0,9320</td><td class="a-r">0,9580</td><td class="a-r">0,9448</td></tr>
+  <tr><td>LogisticRegression</td><td class="a-r">0,9333</td><td class="a-r">0,9263</td><td class="a-r">0,9072</td><td class="a-r">0,9167</td><td class="a-r">0,9379</td><td class="a-r">0,9510</td><td class="a-r">0,9444</td></tr>
+</table>
+
+<div class="fig-wrap">
+  <img class="fig" src="file:///C:/CampusPulse/08_Rapport/figures/fig_ml.png" alt="Comparaison des modèles et matrice de confusion" style="width:176mm">
+  <div class="cap"><b>Figure 7</b> &mdash; À gauche : accuracy et F1 par classe pour les 4 modèles (test temporel S4). À droite : matrice de confusion du RandomForest sur S4 (TN = 137, FP = 6, FN = 10, TP = 87).</div>
+</div>
+
+<div class="cols2">
+  <div class="c60">
+    <h3>Lecture de la matrice de confusion et choix du modèle</h3>
+    <p class="small" style="font-size:8.3pt">Sur 240 inscriptions S4, le modèle retenu (<b>RandomForest_v1</b>, 200 arbres, profondeur maximale 6) commet <b>16 erreurs</b> : 10 faux négatifs (étudiants Admis prédits Non admis, risque de sous-estimer un étudiant admis) et 6 faux positifs (Non admis prédits Admis, risque de manquer un étudiant en difficulté). Les trois modèles d'apprentissage atteignent la même accuracy (224 / 240 = 93,33 %) ; le RandomForest est retenu pour son bon compromis précision / rappel, sa robustesse et son F1 Non admis le plus élevé (0,9448), loin devant la baseline (59,58 %).</p>
+  </div>
+  <div class="c40">
+    <div class="warn" style="margin-top:0"><b>Prudence d'interprétation :</b> la performance élevée s'explique par la forte corrélation entre les notes de CC/TP (features autorisées) et la note finale (règle 30 % / 20 % / 50 %). Sur des <b>données fictives</b>, elle ne garantit pas le même comportement en production ; les scores de confiance ne sont pas des probabilités calibrées et l'usage pour une décision individuelle réelle est interdit.</div>
+  </div>
+</div>

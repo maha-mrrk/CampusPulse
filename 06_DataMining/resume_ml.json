@@ -1,0 +1,80 @@
+{
+  "unite_statistique": "inscription (etudiant x periode/semestre)",
+  "grain": "1 ligne = 1 IDInscriptionSource",
+  "train": "S1-S3 (720 inscriptions)",
+  "test": "S4 (240 inscriptions)",
+  "final_train": "S1-S4 (960 inscriptions)",
+  "prediction": "S5 (240 inscriptions)",
+  "features": [
+    "TypeBac",
+    "Ville",
+    "CodeFiliere",
+    "CodeSemestre",
+    "TotalAbsences",
+    "TotalSeances",
+    "TauxAbsence",
+    "MoyCC",
+    "MoyTP",
+    "NbAbsCC",
+    "NbAbsTP",
+    "NbCCManquant",
+    "NbTPManquant",
+    "NbModules"
+  ],
+  "features_exclues": [
+    "NoteExamen",
+    "NoteFinaleModule",
+    "MoyenneSemestrePonderee",
+    "decision",
+    "NbModulesSansFinale"
+  ],
+  "label": "Admis si MoyenneSemestrePonderee >= 12 sinon Non admis (historique S1-S4)",
+  "modeles": [
+    {
+      "Modele": "Baseline_majorite",
+      "Accuracy": 0.5958,
+      "Precision_Admis": 0.0,
+      "Recall_Admis": 0.0,
+      "F1_Admis": 0.0,
+      "Precision_NonAdmis": 0.5958,
+      "Recall_NonAdmis": 1.0,
+      "F1_NonAdmis": 0.7467
+    },
+    {
+      "Modele": "DecisionTree",
+      "Accuracy": 0.9333,
+      "Precision_Admis": 0.9175,
+      "Recall_Admis": 0.9175,
+      "F1_Admis": 0.9175,
+      "Precision_NonAdmis": 0.9441,
+      "Recall_NonAdmis": 0.9441,
+      "F1_NonAdmis": 0.9441
+    },
+    {
+      "Modele": "RandomForest",
+      "Accuracy": 0.9333,
+      "Precision_Admis": 0.9355,
+      "Recall_Admis": 0.8969,
+      "F1_Admis": 0.9158,
+      "Precision_NonAdmis": 0.932,
+      "Recall_NonAdmis": 0.958,
+      "F1_NonAdmis": 0.9448
+    },
+    {
+      "Modele": "LogisticRegression",
+      "Accuracy": 0.9333,
+      "Precision_Admis": 0.9263,
+      "Recall_Admis": 0.9072,
+      "F1_Admis": 0.9167,
+      "Precision_NonAdmis": 0.9379,
+      "Recall_NonAdmis": 0.951,
+      "F1_NonAdmis": 0.9444
+    }
+  ],
+  "modele_retenu": "RandomForest",
+  "predictions_S5_repartition": {
+    "Non admis": 121,
+    "Admis": 119
+  },
+  "note": "Données fictives. Pas de décision individuelle réelle."
+}

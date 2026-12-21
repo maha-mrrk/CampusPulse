@@ -1,0 +1,241 @@
+IDInscriptionSource,CodeEtudiant,CodeFiliere,CodePeriode,AnneeUniversitaire,CodeSemestre,Classe_Predite,Score_Confiance,Modele,Date_Prediction,Periode_Reference_Train,Commentaire
+INS_P2627S5_0001,ET0001,INFO,P2627S5,2026-2027,S5,Non admis,0.9375,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0002,ET0002,INDUS,P2627S5,2026-2027,S5,Admis,0.9329,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0003,ET0003,LOG,P2627S5,2026-2027,S5,Admis,0.633,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0004,ET0004,ENER,P2627S5,2026-2027,S5,Non admis,0.9731,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0005,ET0005,INFO,P2627S5,2026-2027,S5,Admis,0.8768,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0006,ET0006,INDUS,P2627S5,2026-2027,S5,Non admis,0.9761,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0007,ET0007,LOG,P2627S5,2026-2027,S5,Non admis,0.9237,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0008,ET0008,ENER,P2627S5,2026-2027,S5,Non admis,0.977,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0009,ET0009,INFO,P2627S5,2026-2027,S5,Non admis,0.9868,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0010,ET0010,INDUS,P2627S5,2026-2027,S5,Non admis,0.9684,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0011,ET0011,LOG,P2627S5,2026-2027,S5,Admis,0.9214,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0012,ET0012,ENER,P2627S5,2026-2027,S5,Non admis,0.9787,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0013,ET0013,INFO,P2627S5,2026-2027,S5,Admis,0.6362,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0014,ET0014,INDUS,P2627S5,2026-2027,S5,Non admis,0.9639,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0015,ET0015,LOG,P2627S5,2026-2027,S5,Non admis,0.8339,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0016,ET0016,ENER,P2627S5,2026-2027,S5,Admis,0.8546,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0017,ET0017,INFO,P2627S5,2026-2027,S5,Non admis,0.5729,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0018,ET0018,INDUS,P2627S5,2026-2027,S5,Admis,0.7821,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0019,ET0019,LOG,P2627S5,2026-2027,S5,Admis,0.9454,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0020,ET0020,ENER,P2627S5,2026-2027,S5,Admis,0.9303,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0021,ET0021,INFO,P2627S5,2026-2027,S5,Admis,0.9328,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0022,ET0022,INDUS,P2627S5,2026-2027,S5,Non admis,0.982,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0023,ET0023,LOG,P2627S5,2026-2027,S5,Admis,0.9719,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0024,ET0024,ENER,P2627S5,2026-2027,S5,Admis,0.8962,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0025,ET0025,INFO,P2627S5,2026-2027,S5,Admis,0.594,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0026,ET0026,INDUS,P2627S5,2026-2027,S5,Non admis,0.9882,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0027,ET0027,LOG,P2627S5,2026-2027,S5,Non admis,0.9895,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0028,ET0028,ENER,P2627S5,2026-2027,S5,Admis,0.7736,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0029,ET0029,INFO,P2627S5,2026-2027,S5,Admis,0.9708,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0030,ET0030,INDUS,P2627S5,2026-2027,S5,Admis,0.8933,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0031,ET0031,LOG,P2627S5,2026-2027,S5,Admis,0.8758,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0032,ET0032,ENER,P2627S5,2026-2027,S5,Non admis,0.9737,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0033,ET0033,INFO,P2627S5,2026-2027,S5,Non admis,0.9352,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0034,ET0034,INDUS,P2627S5,2026-2027,S5,Non admis,0.9448,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0035,ET0035,LOG,P2627S5,2026-2027,S5,Non admis,0.8318,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0036,ET0036,ENER,P2627S5,2026-2027,S5,Non admis,0.9592,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0037,ET0037,INFO,P2627S5,2026-2027,S5,Admis,0.9734,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0038,ET0038,INDUS,P2627S5,2026-2027,S5,Admis,0.6718,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0039,ET0039,LOG,P2627S5,2026-2027,S5,Non admis,0.9312,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0040,ET0040,ENER,P2627S5,2026-2027,S5,Admis,0.9687,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0041,ET0041,INFO,P2627S5,2026-2027,S5,Non admis,0.8984,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0042,ET0042,INDUS,P2627S5,2026-2027,S5,Non admis,0.9751,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0043,ET0043,LOG,P2627S5,2026-2027,S5,Admis,0.8178,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0044,ET0044,ENER,P2627S5,2026-2027,S5,Admis,0.9573,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0045,ET0045,INFO,P2627S5,2026-2027,S5,Non admis,0.925,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0046,ET0046,INDUS,P2627S5,2026-2027,S5,Admis,0.9576,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0047,ET0047,LOG,P2627S5,2026-2027,S5,Non admis,0.99,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0048,ET0048,ENER,P2627S5,2026-2027,S5,Admis,0.7769,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0049,ET0049,INFO,P2627S5,2026-2027,S5,Admis,0.8767,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0050,ET0050,INDUS,P2627S5,2026-2027,S5,Admis,0.6779,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0051,ET0051,LOG,P2627S5,2026-2027,S5,Admis,0.9513,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0052,ET0052,ENER,P2627S5,2026-2027,S5,Admis,0.968,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0053,ET0053,INFO,P2627S5,2026-2027,S5,Admis,0.913,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0054,ET0054,INDUS,P2627S5,2026-2027,S5,Non admis,0.9358,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0055,ET0055,LOG,P2627S5,2026-2027,S5,Admis,0.611,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0056,ET0056,ENER,P2627S5,2026-2027,S5,Non admis,0.831,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0057,ET0057,INFO,P2627S5,2026-2027,S5,Non admis,0.9705,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0058,ET0058,INDUS,P2627S5,2026-2027,S5,Non admis,0.9872,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0059,ET0059,LOG,P2627S5,2026-2027,S5,Non admis,0.9847,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0060,ET0060,ENER,P2627S5,2026-2027,S5,Non admis,0.5783,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0061,ET0061,INFO,P2627S5,2026-2027,S5,Admis,0.9789,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0062,ET0062,INDUS,P2627S5,2026-2027,S5,Non admis,0.9665,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0063,ET0063,LOG,P2627S5,2026-2027,S5,Non admis,0.9511,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0064,ET0064,ENER,P2627S5,2026-2027,S5,Admis,0.9207,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0065,ET0065,INFO,P2627S5,2026-2027,S5,Admis,0.551,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0066,ET0066,INDUS,P2627S5,2026-2027,S5,Non admis,0.9321,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0067,ET0067,LOG,P2627S5,2026-2027,S5,Admis,0.9529,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0068,ET0068,ENER,P2627S5,2026-2027,S5,Admis,0.9229,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0069,ET0069,INFO,P2627S5,2026-2027,S5,Non admis,0.9324,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0070,ET0070,INDUS,P2627S5,2026-2027,S5,Admis,0.9067,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0071,ET0071,LOG,P2627S5,2026-2027,S5,Non admis,0.9848,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0072,ET0072,ENER,P2627S5,2026-2027,S5,Admis,0.9519,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0073,ET0073,INFO,P2627S5,2026-2027,S5,Non admis,0.7533,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0074,ET0074,INDUS,P2627S5,2026-2027,S5,Non admis,0.9856,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0075,ET0075,LOG,P2627S5,2026-2027,S5,Admis,0.9488,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0076,ET0076,ENER,P2627S5,2026-2027,S5,Non admis,0.9377,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0077,ET0077,INFO,P2627S5,2026-2027,S5,Non admis,0.9079,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0078,ET0078,INDUS,P2627S5,2026-2027,S5,Admis,0.5805,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0079,ET0079,LOG,P2627S5,2026-2027,S5,Admis,0.973,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0080,ET0080,ENER,P2627S5,2026-2027,S5,Admis,0.612,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0081,ET0081,INFO,P2627S5,2026-2027,S5,Admis,0.9077,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0082,ET0082,INDUS,P2627S5,2026-2027,S5,Non admis,0.9884,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0083,ET0083,LOG,P2627S5,2026-2027,S5,Admis,0.542,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0084,ET0084,ENER,P2627S5,2026-2027,S5,Admis,0.9773,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0085,ET0085,INFO,P2627S5,2026-2027,S5,Admis,0.926,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0086,ET0086,INDUS,P2627S5,2026-2027,S5,Admis,0.9504,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0087,ET0087,LOG,P2627S5,2026-2027,S5,Admis,0.8542,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0088,ET0088,ENER,P2627S5,2026-2027,S5,Admis,0.9678,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0089,ET0089,INFO,P2627S5,2026-2027,S5,Admis,0.9325,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0090,ET0090,INDUS,P2627S5,2026-2027,S5,Non admis,0.9215,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0091,ET0091,LOG,P2627S5,2026-2027,S5,Admis,0.7896,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0092,ET0092,ENER,P2627S5,2026-2027,S5,Non admis,0.951,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0093,ET0093,INFO,P2627S5,2026-2027,S5,Non admis,0.9375,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0094,ET0094,INDUS,P2627S5,2026-2027,S5,Non admis,0.9351,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0095,ET0095,LOG,P2627S5,2026-2027,S5,Admis,0.9688,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0096,ET0096,ENER,P2627S5,2026-2027,S5,Non admis,0.9765,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0097,ET0097,INFO,P2627S5,2026-2027,S5,Non admis,0.8314,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0098,ET0098,INDUS,P2627S5,2026-2027,S5,Non admis,0.9748,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0099,ET0099,LOG,P2627S5,2026-2027,S5,Admis,0.6581,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0100,ET0100,ENER,P2627S5,2026-2027,S5,Admis,0.9161,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0101,ET0101,INFO,P2627S5,2026-2027,S5,Admis,0.9621,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0102,ET0102,INDUS,P2627S5,2026-2027,S5,Admis,0.9566,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0103,ET0103,LOG,P2627S5,2026-2027,S5,Admis,0.9438,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0104,ET0104,ENER,P2627S5,2026-2027,S5,Admis,0.9121,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0105,ET0105,INFO,P2627S5,2026-2027,S5,Admis,0.5166,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0106,ET0106,INDUS,P2627S5,2026-2027,S5,Non admis,0.9878,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0107,ET0107,LOG,P2627S5,2026-2027,S5,Admis,0.79,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0108,ET0108,ENER,P2627S5,2026-2027,S5,Admis,0.8249,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0109,ET0109,INFO,P2627S5,2026-2027,S5,Non admis,0.9507,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0110,ET0110,INDUS,P2627S5,2026-2027,S5,Admis,0.9503,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0111,ET0111,LOG,P2627S5,2026-2027,S5,Admis,0.9707,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0112,ET0112,ENER,P2627S5,2026-2027,S5,Admis,0.9735,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0113,ET0113,INFO,P2627S5,2026-2027,S5,Non admis,0.9822,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0114,ET0114,INDUS,P2627S5,2026-2027,S5,Admis,0.5089,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0115,ET0115,LOG,P2627S5,2026-2027,S5,Non admis,0.9758,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0116,ET0116,ENER,P2627S5,2026-2027,S5,Admis,0.7856,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0117,ET0117,INFO,P2627S5,2026-2027,S5,Admis,0.9196,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0118,ET0118,INDUS,P2627S5,2026-2027,S5,Non admis,0.9007,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0119,ET0119,LOG,P2627S5,2026-2027,S5,Non admis,0.9713,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0120,ET0120,ENER,P2627S5,2026-2027,S5,Admis,0.5841,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0121,ET0121,INFO,P2627S5,2026-2027,S5,Admis,0.9414,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0122,ET0122,INDUS,P2627S5,2026-2027,S5,Non admis,0.9908,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0123,ET0123,LOG,P2627S5,2026-2027,S5,Non admis,0.8677,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0124,ET0124,ENER,P2627S5,2026-2027,S5,Admis,0.8562,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0125,ET0125,INFO,P2627S5,2026-2027,S5,Admis,0.8046,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0126,ET0126,INDUS,P2627S5,2026-2027,S5,Admis,0.8547,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0127,ET0127,LOG,P2627S5,2026-2027,S5,Non admis,0.6304,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0128,ET0128,ENER,P2627S5,2026-2027,S5,Non admis,0.9679,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0129,ET0129,INFO,P2627S5,2026-2027,S5,Non admis,0.9179,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0130,ET0130,INDUS,P2627S5,2026-2027,S5,Admis,0.9145,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0131,ET0131,LOG,P2627S5,2026-2027,S5,Admis,0.9726,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0132,ET0132,ENER,P2627S5,2026-2027,S5,Non admis,0.6243,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0133,ET0133,INFO,P2627S5,2026-2027,S5,Non admis,0.8966,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0134,ET0134,INDUS,P2627S5,2026-2027,S5,Non admis,0.8016,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0135,ET0135,LOG,P2627S5,2026-2027,S5,Non admis,0.9772,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0136,ET0136,ENER,P2627S5,2026-2027,S5,Admis,0.7956,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0137,ET0137,INFO,P2627S5,2026-2027,S5,Non admis,0.7117,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0138,ET0138,INDUS,P2627S5,2026-2027,S5,Admis,0.6836,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0139,ET0139,LOG,P2627S5,2026-2027,S5,Admis,0.8926,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0140,ET0140,ENER,P2627S5,2026-2027,S5,Admis,0.7376,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0141,ET0141,INFO,P2627S5,2026-2027,S5,Admis,0.852,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0142,ET0142,INDUS,P2627S5,2026-2027,S5,Non admis,0.5303,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0143,ET0143,LOG,P2627S5,2026-2027,S5,Admis,0.9576,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0144,ET0144,ENER,P2627S5,2026-2027,S5,Admis,0.9715,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0145,ET0145,INFO,P2627S5,2026-2027,S5,Non admis,0.9872,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0146,ET0146,INDUS,P2627S5,2026-2027,S5,Non admis,0.6784,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0147,ET0147,LOG,P2627S5,2026-2027,S5,Non admis,0.7138,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0148,ET0148,ENER,P2627S5,2026-2027,S5,Admis,0.9737,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0149,ET0149,INFO,P2627S5,2026-2027,S5,Non admis,0.9682,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0150,ET0150,INDUS,P2627S5,2026-2027,S5,Admis,0.8131,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0151,ET0151,LOG,P2627S5,2026-2027,S5,Non admis,0.9765,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0152,ET0152,ENER,P2627S5,2026-2027,S5,Non admis,0.9751,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0153,ET0153,INFO,P2627S5,2026-2027,S5,Non admis,0.9073,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0154,ET0154,INDUS,P2627S5,2026-2027,S5,Non admis,0.9866,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0155,ET0155,LOG,P2627S5,2026-2027,S5,Admis,0.9594,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0156,ET0156,ENER,P2627S5,2026-2027,S5,Admis,0.8529,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0157,ET0157,INFO,P2627S5,2026-2027,S5,Non admis,0.9769,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0158,ET0158,INDUS,P2627S5,2026-2027,S5,Non admis,0.9902,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0159,ET0159,LOG,P2627S5,2026-2027,S5,Non admis,0.9517,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0160,ET0160,ENER,P2627S5,2026-2027,S5,Admis,0.8259,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0161,ET0161,INFO,P2627S5,2026-2027,S5,Admis,0.8312,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0162,ET0162,INDUS,P2627S5,2026-2027,S5,Admis,0.8601,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0163,ET0163,LOG,P2627S5,2026-2027,S5,Admis,0.969,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0164,ET0164,ENER,P2627S5,2026-2027,S5,Admis,0.9781,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0165,ET0165,INFO,P2627S5,2026-2027,S5,Non admis,0.9524,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0166,ET0166,INDUS,P2627S5,2026-2027,S5,Non admis,0.9059,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0167,ET0167,LOG,P2627S5,2026-2027,S5,Admis,0.9658,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0168,ET0168,ENER,P2627S5,2026-2027,S5,Non admis,0.7985,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0169,ET0169,INFO,P2627S5,2026-2027,S5,Admis,0.657,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0170,ET0170,INDUS,P2627S5,2026-2027,S5,Admis,0.6848,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0171,ET0171,LOG,P2627S5,2026-2027,S5,Non admis,0.9598,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0172,ET0172,ENER,P2627S5,2026-2027,S5,Admis,0.9275,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0173,ET0173,INFO,P2627S5,2026-2027,S5,Non admis,0.9863,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0174,ET0174,INDUS,P2627S5,2026-2027,S5,Non admis,0.9238,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0175,ET0175,LOG,P2627S5,2026-2027,S5,Non admis,0.6518,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0176,ET0176,ENER,P2627S5,2026-2027,S5,Non admis,0.9835,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0177,ET0177,INFO,P2627S5,2026-2027,S5,Admis,0.9405,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0178,ET0178,INDUS,P2627S5,2026-2027,S5,Admis,0.9412,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0179,ET0179,LOG,P2627S5,2026-2027,S5,Non admis,0.9263,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0180,ET0180,ENER,P2627S5,2026-2027,S5,Admis,0.9767,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0181,ET0181,INFO,P2627S5,2026-2027,S5,Non admis,0.8264,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0182,ET0182,INDUS,P2627S5,2026-2027,S5,Non admis,0.6355,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0183,ET0183,LOG,P2627S5,2026-2027,S5,Admis,0.881,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0184,ET0184,ENER,P2627S5,2026-2027,S5,Admis,0.7873,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0185,ET0185,INFO,P2627S5,2026-2027,S5,Admis,0.7192,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0186,ET0186,INDUS,P2627S5,2026-2027,S5,Non admis,0.8653,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0187,ET0187,LOG,P2627S5,2026-2027,S5,Admis,0.8502,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0188,ET0188,ENER,P2627S5,2026-2027,S5,Admis,0.5933,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0189,ET0189,INFO,P2627S5,2026-2027,S5,Non admis,0.9868,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0190,ET0190,INDUS,P2627S5,2026-2027,S5,Admis,0.7012,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0191,ET0191,LOG,P2627S5,2026-2027,S5,Admis,0.7759,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0192,ET0192,ENER,P2627S5,2026-2027,S5,Non admis,0.9411,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0193,ET0193,INFO,P2627S5,2026-2027,S5,Non admis,0.8995,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0194,ET0194,INDUS,P2627S5,2026-2027,S5,Non admis,0.9864,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0195,ET0195,LOG,P2627S5,2026-2027,S5,Admis,0.9535,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0196,ET0196,ENER,P2627S5,2026-2027,S5,Admis,0.731,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0197,ET0197,INFO,P2627S5,2026-2027,S5,Non admis,0.9757,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0198,ET0198,INDUS,P2627S5,2026-2027,S5,Admis,0.8083,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0199,ET0199,LOG,P2627S5,2026-2027,S5,Non admis,0.9571,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0200,ET0200,ENER,P2627S5,2026-2027,S5,Non admis,0.9039,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0201,ET0201,INFO,P2627S5,2026-2027,S5,Admis,0.7371,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0202,ET0202,INDUS,P2627S5,2026-2027,S5,Admis,0.9321,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0203,ET0203,LOG,P2627S5,2026-2027,S5,Non admis,0.9867,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0204,ET0204,ENER,P2627S5,2026-2027,S5,Non admis,0.9172,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0205,ET0205,INFO,P2627S5,2026-2027,S5,Non admis,0.6995,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0206,ET0206,INDUS,P2627S5,2026-2027,S5,Non admis,0.9877,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0207,ET0207,LOG,P2627S5,2026-2027,S5,Admis,0.9726,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0208,ET0208,ENER,P2627S5,2026-2027,S5,Admis,0.9616,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0209,ET0209,INFO,P2627S5,2026-2027,S5,Admis,0.9441,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0210,ET0210,INDUS,P2627S5,2026-2027,S5,Non admis,0.9651,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0211,ET0211,LOG,P2627S5,2026-2027,S5,Admis,0.8661,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0212,ET0212,ENER,P2627S5,2026-2027,S5,Admis,0.9333,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0213,ET0213,INFO,P2627S5,2026-2027,S5,Non admis,0.9007,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0214,ET0214,INDUS,P2627S5,2026-2027,S5,Non admis,0.7971,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0215,ET0215,LOG,P2627S5,2026-2027,S5,Non admis,0.9875,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0216,ET0216,ENER,P2627S5,2026-2027,S5,Non admis,0.9519,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0217,ET0217,INFO,P2627S5,2026-2027,S5,Admis,0.8037,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0218,ET0218,INDUS,P2627S5,2026-2027,S5,Non admis,0.9697,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0219,ET0219,LOG,P2627S5,2026-2027,S5,Non admis,0.9639,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0220,ET0220,ENER,P2627S5,2026-2027,S5,Non admis,0.9572,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0221,ET0221,INFO,P2627S5,2026-2027,S5,Admis,0.7148,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0222,ET0222,INDUS,P2627S5,2026-2027,S5,Admis,0.9723,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0223,ET0223,LOG,P2627S5,2026-2027,S5,Non admis,0.8464,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0224,ET0224,ENER,P2627S5,2026-2027,S5,Non admis,0.8589,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0225,ET0225,INFO,P2627S5,2026-2027,S5,Non admis,0.9895,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0226,ET0226,INDUS,P2627S5,2026-2027,S5,Non admis,0.9476,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0227,ET0227,LOG,P2627S5,2026-2027,S5,Non admis,0.9639,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0228,ET0228,ENER,P2627S5,2026-2027,S5,Admis,0.6292,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0229,ET0229,INFO,P2627S5,2026-2027,S5,Non admis,0.9553,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0230,ET0230,INDUS,P2627S5,2026-2027,S5,Non admis,0.9845,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0231,ET0231,LOG,P2627S5,2026-2027,S5,Non admis,0.9883,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0232,ET0232,ENER,P2627S5,2026-2027,S5,Admis,0.8887,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0233,ET0233,INFO,P2627S5,2026-2027,S5,Non admis,0.5034,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0234,ET0234,INDUS,P2627S5,2026-2027,S5,Non admis,0.7524,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0235,ET0235,LOG,P2627S5,2026-2027,S5,Non admis,0.9835,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0236,ET0236,ENER,P2627S5,2026-2027,S5,Non admis,0.9467,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0237,ET0237,INFO,P2627S5,2026-2027,S5,Non admis,0.9864,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0238,ET0238,INDUS,P2627S5,2026-2027,S5,Admis,0.9656,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0239,ET0239,LOG,P2627S5,2026-2027,S5,Non admis,0.9871,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle
+INS_P2627S5_0240,ET0240,ENER,P2627S5,2026-2027,S5,Non admis,0.9001,RandomForest_v1,2026-12-19,"S1-S4 (2024-2025, 2025-2026)",Prédiction fictive - ne pas utiliser pour décision individuelle réelle

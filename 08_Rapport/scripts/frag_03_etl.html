@@ -1,0 +1,59 @@
+<!-- ============ PARTIE B : ETL ============ -->
+<div class="pb"></div>
+<div class="sec-head">
+  <div class="sec-num">4</div>
+  <div class="sec-titles">
+    <div class="sec-eyebrow">Partie B &middot; Intégration</div>
+    <div class="sec-title">ETL Pentaho Data Integration &mdash; staging</div>
+  </div>
+</div>
+<p>Chaque source nettoyée est chargée dans le schéma de staging <span class="mono">stg</span> par une transformation PDI dédiée (<span class="mono">03_Pentaho_ETL/stg_*.ktr</span>, 8 flux). Le schéma de travail est toujours le même : <b>lecture Excel</b> (Apache POI, feuille <span class="mono">Sheet1</span>) &#8594; <b>validation JavaScript</b> &#8594; <b>routage Valide / Rejet</b> &#8594; <b>écriture</b> dans <span class="mono">stg.*</span> précédée d'un <span class="mono">TRUNCATE</span> (idempotence), les lignes non conformes partant vers <span class="mono">etl.Rejets</span> avec leur motif. Chaque exécution est journalisée dans <span class="mono">etl.LogBatch</span> (nom du flux, date, lignes lues/écrites/rejetées, statut).</p>
+
+<div class="cols2">
+  <div class="c60">
+    <h3>Contrôles de validation embarqués (JavaScript)</h3>
+    <ul class="small" style="font-size:8.3pt; margin-bottom:1.6mm">
+      <li><b>Clés</b> : clé primaire nulle ou dupliquée, doublon du grain métier <span class="mono">(IDInscription, CodeModule)</span> &#8594; rejet.</li>
+      <li><b>Notes</b> : valeur numérique hors [0,20] &#8594; rejet ; valeur non numérique &#8594; rejet, <b>sauf <span class="mono">ABS</span></b> accepté pour <span class="mono">NoteTP</span> et <span class="mono">NoteExamen</span> (statut conservé, note <span class="mono">NULL</span>) ; note manquante &#8594; <span class="mono">NULL</span> tracé.</li>
+      <li><b>Assiduité</b> : <span class="mono">NbAbsences</span> négatif ou supérieur à <span class="mono">NbSeances</span> &#8594; rejet ; <span class="mono">NbSeances</span> manquant &#8594; <span class="mono">NULL</span>.</li>
+      <li><b>Références</b> : clés étrangères inconnues (étudiant, filière, module, période) &#8594; rejet ; champs texte normalisés (<span class="mono">Trim</span>).</li>
+      <li><b>Traçabilité</b> : chaque rejet porte le flux d'origine et le motif ; compteurs contrôlés en fin de flux (<span class="mono">etl.Rejets</span>, <span class="mono">etl.LogBatch</span>).</li>
+    </ul>
+  </div>
+  <div class="c40">
+    <h3>Idempotence et rejeu</h3>
+    <p class="small" style="font-size:8.3pt">Le staging est vidé puis rechargé à chaque exécution (<span class="mono">TRUNCATE TABLE stg.*</span> avant le <span class="mono">Table Output</span>) : un rejeu ne crée jamais de doublon. Les dimensions et les faits sont chargés en <b>Insert / Update</b> (upsert) sur la clé métier ou la clé substitut, avec <i>lookups</i> pour résoudre les clés substituts ; une référence absente part vers les rejets DW. Les exécutions sont rejouables dans n'importe quel ordre grâce au job maître.</p>
+  </div>
+</div>
+
+<h3>Flux de staging exécutés avec Pan</h3>
+<table class="tbl">
+  <tr>
+    <th>Transformation PDI</th><th>Source (feuille nettoyée)</th><th>Table cible</th>
+    <th class="a-r">Lues</th><th class="a-r">Écrites</th><th class="a-r">Rejets</th><th class="a-c">Statut</th>
+  </tr>
+  <tr><td class="mono">stg_filieres.ktr</td><td>Filieres_nettoye.xlsx</td><td class="mono">stg.Filieres</td><td class="a-r">4</td><td class="a-r">4</td><td class="a-r">0</td><td class="a-c ok">SUCCÈS</td></tr>
+  <tr><td class="mono">stg_etudiants.ktr</td><td>Etudiants_nettoye.xlsx</td><td class="mono">stg.Etudiants</td><td class="a-r">240</td><td class="a-r">240</td><td class="a-r">0</td><td class="a-c ok">SUCCÈS</td></tr>
+  <tr><td class="mono">stg_modules.ktr</td><td>Modules_nettoye.xlsx</td><td class="mono">stg.Modules</td><td class="a-r">80</td><td class="a-r">80</td><td class="a-r">0</td><td class="a-c ok">SUCCÈS</td></tr>
+  <tr><td class="mono">stg_periodes.ktr</td><td>Periodes_nettoye.xlsx</td><td class="mono">stg.Periodes</td><td class="a-r">5</td><td class="a-r">5</td><td class="a-r">0</td><td class="a-c ok">SUCCÈS</td></tr>
+  <tr><td class="mono">stg_inscriptions.ktr</td><td>Inscriptions_nettoye.xlsx</td><td class="mono">stg.Inscriptions</td><td class="a-r">1 200</td><td class="a-r">1 200</td><td class="a-r">0</td><td class="a-c ok">SUCCÈS</td></tr>
+  <tr><td class="mono">stg_notes.ktr</td><td>Notes_nettoye.xlsx</td><td class="mono">stg.Notes</td><td class="a-r">4 795</td><td class="a-r">4 795</td><td class="a-r">0</td><td class="a-c ok">SUCCÈS</td></tr>
+  <tr><td class="mono">stg_assiduite.ktr</td><td>Assiduite_nettoye.xlsx</td><td class="mono">stg.Assiduite</td><td class="a-r">4 794</td><td class="a-r">4 794</td><td class="a-r">0</td><td class="a-c ok">SUCCÈS</td></tr>
+  <tr><td class="mono">stg_examens.ktr</td><td>Examens_nettoye.xlsx</td><td class="mono">stg.Examens</td><td class="a-r">3 838</td><td class="a-r">3 838</td><td class="a-r">0</td><td class="a-c ok">SUCCÈS</td></tr>
+  <tr class="total"><td>Total (8 transformations)</td><td>8 fichiers nettoyés</td><td>8 tables <span class="mono">stg</span></td><td class="a-r">14 956</td><td class="a-r">14 956</td><td class="a-r">0</td><td class="a-c">8 / 8</td></tr>
+</table>
+
+<h3>Preuves d'exécution et contrôles SQL</h3>
+<div class="proof">
+  <b>Journal Pan / Kitchen</b> (<span class="mono">03_Pentaho_ETL/logs/run_master_kitchen.log</span>) : les 8 transformations de staging se terminent avec <span class="mono">Erreurs=0</span> ; le job maître <span class="mono">JB_Master_CampusPulse.kjb</span> exécute l'enchaînement complet <b>staging &#8594; dimensions &#8594; faits</b> et toutes ses entrées retournent <span class="mono">[true]</span> (stg_filieres, stg_etudiants, stg_modules, stg_periodes, stg_inscriptions, stg_notes, stg_assiduite, stg_examens, dim_filiere, dim_etudiant, dim_module, dim_periode, fact_inscription, fact_resultat_module). <b>Aucune erreur, aucun rejet.</b>
+</div>
+<table class="tbl compact">
+  <tr><th>Contrôle SQL sur le staging (<span class="mono">02_SQL_Server/scripts/06_controles_staging.sql</span>)</th><th class="a-r">Attendu</th><th class="a-r">Observé</th><th class="a-c">Verdict</th></tr>
+  <tr><td>Comptages des 8 tables <span class="mono">stg.*</span></td><td class="a-r">4 / 240 / 80 / 5 / 1 200 / 4 795 / 4 794 / 3 838</td><td class="a-r">4 / 240 / 80 / 5 / 1 200 / 4 795 / 4 794 / 3 838</td><td class="a-c ok">OK</td></tr>
+  <tr><td>Total des lignes staging</td><td class="a-r">14 956</td><td class="a-r">14 956</td><td class="a-c ok">OK</td></tr>
+  <tr><td>Lignes dans <span class="mono">etl.Rejets</span></td><td class="a-r">0</td><td class="a-r">0</td><td class="a-c ok">OK</td></tr>
+  <tr><td>Lots journalisés dans <span class="mono">etl.LogBatch</span></td><td class="a-r">1</td><td class="a-r">1</td><td class="a-c ok">OK</td></tr>
+  <tr><td>Doublons de clé primaire / de grain dans le staging</td><td class="a-r">0</td><td class="a-r">0</td><td class="a-c ok">OK</td></tr>
+  <tr><td><span class="mono">ABS</span> conservés (<span class="mono">NoteTP</span> / <span class="mono">NoteExamen</span>)</td><td class="a-r">6 / 3</td><td class="a-r">6 / 3</td><td class="a-c ok">OK</td></tr>
+</table>
+<div class="note"><b>Lecture :</b> le nombre de rejets est nul parce que le nettoyage de la Partie A a déjà écarté les 16 lignes invalides (isolées dans <span class="mono">*_rejets.xlsx</span>). Les contrôles de rejet restent câblés dans chaque flux : si une ligne non conforme était réintroduite dans un fichier nettoyé, elle serait routée vers <span class="mono">etl.Rejets</span> avec son motif et n'atteindrait jamais le staging. Les données sources et nettoyées n'ont pas été modifiées par l'ETL (lecture seule).</div>

@@ -1,0 +1,76 @@
+<!-- ============ QUESTIONS CDC + LIMITES + REPRODUCTIBILITE ============ -->
+<div class="pb"></div>
+<div class="sec-head">
+  <div class="sec-num">10</div>
+  <div class="sec-titles">
+    <div class="sec-eyebrow">Réflexion &middot; Cahier des charges</div>
+    <div class="sec-title">Questions d'analyse et de réflexion</div>
+  </div>
+</div>
+
+<div class="cols2" style="gap:4.4mm">
+  <div>
+    <div class="qa"><div class="q"><span class="qn">1</span>Pourquoi un Data Warehouse est-il préférable à une analyse directe des 8 fichiers Excel ?</div><div class="a">Il centralise des sources hétérogènes en un modèle unique documenté (grain, clés, dimensions), nettoyé et contrôlé, avec historique et requêtes SQL rapides et reproductibles. Excel multiplie versions, formats et erreurs ; le DW est la source unique de vérité pour Power BI, Pentaho et le ML.</div></div>
+    <div class="qa"><div class="q"><span class="qn">2</span>À quel moment intervient Pentaho ETL, et quelle partie ne doit pas être faite par un script SQL de chargement ?</div><div class="a">Entre les fichiers nettoyés et le DW : extraction, contrôles, routage des rejets, recherche des clés substituts, staging puis upsert des dimensions et des faits. Le chargement ne doit pas être fait par un script SQL manuel ni par Python : il passe par PDI, tracé dans <span class="mono">etl.LogBatch</span>.</div></div>
+    <div class="qa"><div class="q"><span class="qn">3</span>Quelle est la différence entre une dimension, un fait et une mesure ?</div><div class="a"><b>Dimension</b> : axe d'analyse (qui, quoi, quand, où) &mdash; Filière, Étudiant, Module, Période. <b>Fait</b> : événement métier au grain défini &mdash; une inscription, un résultat inscription &times; module. <b>Mesure</b> : valeur numérique agrégée du fait &mdash; notes, absences, séances.</div></div>
+    <div class="qa"><div class="q"><span class="qn">4</span>Pourquoi Power BI doit-il être relié au DW plutôt qu'aux fichiers Excel initiaux ?</div><div class="a">Le DW offre un modèle stable et cohérent (relations 1 &#8594; *, clés substituts, types contrôlés, règles déjà appliquées comme la note finale ou <span class="mono">ABS</span>), performant et indépendant des sources. Branché sur Excel, Power BI rejouerait doublons, formats et incohérences corrigés en amont.</div></div>
+    <div class="qa"><div class="q"><span class="qn">5</span>Quelle différence entre un indicateur OLAP et une prédiction de Machine Learning ?</div><div class="a">L'indicateur OLAP <b>décrit et agrège l'observé</b> (moyenne 11,24 ; taux d'absence 12,06 % sur des données saisies). La prédiction ML <b>estime une issue non encore observée</b> (classe Admis / Non admis pour S5) avec un score de confiance et des erreurs possibles.</div></div>
+  </div>
+  <div>
+    <div class="qa"><div class="q"><span class="qn">6</span>Quelle erreur introduirait l'utilisation de la note d'examen final pour prédire un semestre en cours ?</div><div class="a">Une <b>fuite d'information</b> : la note d'examen n'existe pas au moment de la prédiction (S5 : <span class="mono">NULL</span>). L'utiliser donnerait une performance artificiellement parfaite (la finale dérive de l'examen à 50 %) qui s'effondrerait en réel. Elle est exclue des features, comme <span class="mono">NoteFinaleModule</span> et la décision.</div></div>
+    <div class="qa"><div class="q"><span class="qn">7</span>Comment expliquer un modèle performant globalement mais peu fiable pour une classe minoritaire ?</div><div class="a">Un accuracy élevé peut refléter la classe majoritaire : la baseline &laquo; toujours Non admis &raquo; atteint déjà 59,58 %. Si la classe minoritaire (Admis) est peu représentée ou mal apprise, son rappel et sa précision chutent. Il faut analyser la matrice de confusion, les métriques par classe, le déséquilibre et le coût des erreurs.</div></div>
+    <div class="qa"><div class="q"><span class="qn">8</span>Que faire lorsque certaines inscriptions S5 contiennent des notes continues absentes ?</div><div class="a">Imputer avec des statistiques apprises <b>uniquement sur le train</b> (médiane pour les numériques, mode pour les catégorielles) et garder des indicateurs de manquant (<span class="mono">NbCCManquant</span>, <span class="mono">NbTPManquant</span>) pour distinguer note absente et note nulle. En S5, 1 CC et 1 TP manquent ; l'examen n'est jamais imputé.</div></div>
+    <div class="qa"><div class="q"><span class="qn">9</span>Dans quelles situations les prédictions risquent-elles de se dégrader ?</div><div class="a">Changement de règles ou de barème, dérive de la population ou de l'assiduité, dégradation de la saisie, nouveaux modules ou coefficients, données réelles différentes des données fictives d'apprentissage. Un suivi régulier (ré-entraînement, évaluation sur S5 dès saisie des notes) est nécessaire.</div></div>
+    <div class="qa"><div class="q"><span class="qn">10</span>Comment distinguer les informations réellement observées des valeurs prédites dans un rapport décisionnel ?</div><div class="a" style="text-align:left">Par une <b>séparation physique et sémantique</b> : l'observé est dans <span class="mono">FactInscription</span> et <span class="mono">FactResultatModule</span> ; le prédit est isolé dans <span class="mono">FactPredictionResultat</span> avec <span class="mono">Classe_Predite</span>, <span class="mono">Score_Confiance</span>, <span class="mono">Modele</span>, <span class="mono">Date_Prediction</span>, <span class="mono">Periode_Reference_Train</span> et le commentaire &laquo; prédiction fictive &raquo;. Les visuels les présentent distinctement.</div></div>
+  </div>
+</div>
+
+<div class="sec-head" style="margin-top:2mm">
+  <div class="sec-num">11</div>
+  <div class="sec-titles">
+    <div class="sec-eyebrow">Honnêteté scientifique</div>
+    <div class="sec-title">Limites et précautions</div>
+  </div>
+</div>
+<div class="cols2" style="gap:4.4mm">
+  <div>
+    <ul class="small" style="font-size:7.8pt; margin-bottom:0; line-height:1.3">
+      <li><b>Données fictives</b> : jeu entièrement simulé ; résultats pédagogiques. Aucune décision individuelle réelle ne doit s'appuyer sur ce rapport.</li>
+      <li><b>S5 sans vérité terrain</b> : examen non saisi, finales et moyenne semestrielle <span class="mono">NULL</span> ; les 240 prédictions ne sont pas encore évaluables.</li>
+      <li><b>Performance ML optimiste</b> : 93,33 % portés par la corrélation CC/TP &#8594; note finale ; scores non calibrés ; biais possibles (<span class="mono">Ville</span>, <span class="mono">TypeBac</span>).</li>
+    </ul>
+  </div>
+  <div>
+    <ul class="small" style="font-size:7.8pt; margin-bottom:0; line-height:1.3">
+      <li><b>Périmètre</b> : l'extension optionnelle de régression numérique de la moyenne finale (Partie G) n'est pas réalisée ; seule la classification binaire est livrée.</li>
+      <li><b>Environnement</b> : SQL Server Express local (port 1435), authentification Windows, pilote JDBC requis ; PDF produits en mode headless (ouverture interactive possible dans l'IDE Report Designer).</li>
+      <li><b>Manquants résiduels</b> : 14 <span class="mono">NoteCC</span>, 11 <span class="mono">NoteTP</span>, 967 <span class="mono">NoteExamen</span> et 985 finales <span class="mono">NULL</span> (dont S5) ; 6 <span class="mono">NbSeances</span> et 9 <span class="mono">NbAbsences</span> <span class="mono">NULL</span> ; 9 <span class="mono">ABS</span> (6 TP, 3 examen) &mdash; conservés, jamais inventés.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="sec-head" style="margin-top:2mm">
+  <div class="sec-num">12</div>
+  <div class="sec-titles">
+    <div class="sec-eyebrow">Rejeu de bout en bout</div>
+    <div class="sec-title">Reproductibilité et conclusion</div>
+  </div>
+</div>
+<div class="cols2" style="gap:4.4mm">
+  <div class="c60">
+    <ol class="small" style="font-size:7.45pt; margin-bottom:0; line-height:1.29">
+      <li><b>Base</b> : scripts <span class="mono">02_SQL_Server/scripts/01</span> à <span class="mono">09</span> (schémas, tables, contrôles, vues Power BI, table des prédictions).</li>
+      <li><b>ETL</b> : <span class="mono">Kitchen.bat /file:C:\CampusPulse\03_Pentaho_ETL\JB_Master_CampusPulse.kjb /level:Basic</span> (staging &#8594; dimensions &#8594; faits).</li>
+      <li><b>Data Mining</b> : <span class="mono">python 06_DataMining/campuspulse_ml.py</span> (comparaison, matrice de confusion, <span class="mono">predictions_S5.csv</span>).</li>
+      <li><b>Réintégration</b> : <span class="mono">Pan.bat /file:C:\CampusPulse\03_Pentaho_ETL\load_predictions_s5.ktr /level:Basic</span>.</li>
+      <li><b>Restitution</b> : ouvrir <span class="mono">04_PowerBI/CampusPulse.pbix</span> et rafraîchir ; ouvrir les <span class="mono">.prpt</span> dans Report Designer ou régénérer, rendre et vérifier avec les scripts de <span class="mono">05_Pentaho_Reporting/scripts/</span> (Partie E).</li>
+    </ol>
+  </div>
+  <div class="c40">
+    <div class="end-block" style="margin-top:0; padding:2.8mm 3.6mm; font-size:7.9pt; line-height:1.4">
+      <div class="fin-title" style="font-size:9.6pt; margin-bottom:1mm">CampusPulse, bout en bout</div>
+      14 985 lignes sources &#8594; 14 956 lignes nettoyées &#8594; 7 tables DW (4 dimensions, 3 faits) &#8594; 1 dashboard Power BI &#8594; 2 rapports Pentaho vérifiés (100 / 100 lignes conformes) &#8594; 1 modèle de classification (93,33 % sur S4) &#8594; 240 prédictions S5 réintégrées dans le DW. <b>Toutes les données sont fictives.</b>
+      <div style="margin-top:1.4mm; padding-top:1.2mm; border-top:0.25mm solid rgba(255,255,255,0.25); font-size:7pt; color:#cfe0ef">Dépôt : github.com/maha-mrrk/CampusPulse (sources brutes/nettoyées exclues par <span class="mono" style="font-size:6.6pt">.gitignore</span>) &middot; dossiers livrés : <span class="mono" style="font-size:6.6pt">01_Analyse</span> &#8594; <span class="mono" style="font-size:6.6pt">08_Rapport</span>.</div>
+    </div>
+  </div>
+</div>

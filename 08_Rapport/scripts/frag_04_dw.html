@@ -1,0 +1,65 @@
+<!-- ============ PARTIE C : DATA WAREHOUSE ============ -->
+<div class="pb"></div>
+<div class="sec-head">
+  <div class="sec-num">5</div>
+  <div class="sec-titles">
+    <div class="sec-eyebrow">Partie C &middot; Stockage décisionnel</div>
+    <div class="sec-title">Data Warehouse SQL Server &mdash; modèle en constellation</div>
+  </div>
+</div>
+<p>Le Data Warehouse <span class="mono">CampusPulse_DW</span> est organisé en trois schémas : <span class="mono">stg</span> (staging alimenté par les 8 flux <span class="mono">stg_*.ktr</span>), <span class="mono">dbo</span> (dimensions et faits en constellation) et <span class="mono">etl</span> (journalisation <span class="mono">LogBatch</span>, rejets <span class="mono">Rejets</span>). Le schéma est créé par les scripts <span class="mono">02_SQL_Server/scripts/01</span> à <span class="mono">09</span> ; aucune table n'est supprimée ni recréée lors des chargements.</p>
+
+<div class="pipeline tight">
+  <div class="pipe-box dw"><span class="pb-t">DimFiliere</span><span class="pb-i">4 filières<br>ENER, INDUS, INFO, LOG</span></div>
+  <div class="pipe-box dw"><span class="pb-t">DimEtudiant</span><span class="pb-i">240 étudiants<br>TypeBac, Ville</span></div>
+  <div class="pipe-box dw"><span class="pb-t">DimPeriode</span><span class="pb-i">5 périodes S1 &#8594; S5<br>Cloturee / En_cours</span></div>
+  <div class="pipe-box dw"><span class="pb-t">DimModule</span><span class="pb-i">80 modules<br>Coefficient 2 ou 3, Libelle</span></div>
+</div>
+<div class="pipeline-return">&#8593;&nbsp; relations 1 &#8594; * par clés substituts (<span class="mono">FiliereKey</span>, <span class="mono">EtudiantKey</span>, <span class="mono">PeriodeKey</span>, <span class="mono">ModuleKey</span>) &nbsp;&#8595;</div>
+<div class="pipeline tight" style="margin-top:-1mm">
+  <div class="pipe-box use" style="flex:1.15"><span class="pb-t">FactInscription &mdash; 1 200 lignes</span><span class="pb-i">grain : 1 inscription = 1 étudiant &times; 1 période<br>clé métier <span class="mono">IDInscriptionSource</span> &middot; 3 clés étrangères</span></div>
+  <div class="pipe-box use" style="flex:1.55"><span class="pb-t">FactResultatModule &mdash; 4 800 lignes</span><span class="pb-i">grain : 1 inscription &times; 1 module &middot; clé <span class="mono">(IDInscriptionSource, ModuleKey)</span><br>mesures : <span class="mono">NoteCC</span>, <span class="mono">NoteTP</span>, <span class="mono">NoteExamen</span>, <span class="mono">NoteFinaleModule</span>, <span class="mono">NbSeances</span>, <span class="mono">NbAbsences</span> + statuts</span></div>
+  <div class="pipe-box" style="border-top:1mm solid #2c7a7b; flex:1.05"><span class="pb-t">FactPredictionResultat &mdash; 240 lignes</span><span class="pb-i">grain : 1 inscription S5 &times; 1 modèle<br><span class="mono">Classe_Predite</span>, <span class="mono">Score_Confiance</span>, <span class="mono">Modele</span>, date</span></div>
+</div>
+
+<h3 style="margin-top:3mm">Grain des tables et clés</h3>
+<table class="tbl compact small-tbl" style="font-size:7.35pt">
+  <colgroup><col style="width:16%"><col style="width:15.5%"><col style="width:58.5%"><col style="width:10%"></colgroup>
+  <tr><th>Table</th><th>Grain</th><th>Clé métier / substitut et attributs</th><th class="a-r">Lignes</th></tr>
+  <tr><td class="mono">DimFiliere</td><td>1 filière</td><td><span class="mono">CodeFiliere</span> &#8594; <span class="mono">FiliereKey</span> ; NomFiliere, Departement</td><td class="a-r">4</td></tr>
+  <tr><td class="mono">DimEtudiant</td><td>1 étudiant</td><td><span class="mono">CodeEtudiant</span> &#8594; <span class="mono">EtudiantKey</span> ; TypeBac, Ville</td><td class="a-r">240</td></tr>
+  <tr><td class="mono">DimModule</td><td>1 module</td><td><span class="mono">CodeModule</span> &#8594; <span class="mono">ModuleKey</span> ; LibelleModule, Coefficient, CodeSemestre, FiliereKey</td><td class="a-r">80</td></tr>
+  <tr><td class="mono">DimPeriode</td><td>1 période</td><td><span class="mono">CodePeriode</span> &#8594; <span class="mono">PeriodeKey</span> ; AnneeUniversitaire, CodeSemestre, DateDebut, DateFin, Statut</td><td class="a-r">5</td></tr>
+  <tr><td class="mono">FactInscription</td><td>1 inscription</td><td><span class="mono">IDInscriptionSource</span> ; FK Etudiant, Filiere, Periode ; DateInscription</td><td class="a-r">1 200</td></tr>
+  <tr><td class="mono">FactResultatModule</td><td>1 inscription &times; module</td><td><span class="mono">(IDInscriptionSource, ModuleKey)</span> ; FK Etudiant, Filiere, Periode, Module</td><td class="a-r">4 800</td></tr>
+  <tr><td class="mono">FactPredictionResultat</td><td>1 inscription &times; modèle</td><td><span class="mono">IDInscriptionSource</span> + <span class="mono">Modele</span> ; Classe_Predite, Score_Confiance, Periode_Reference_Train</td><td class="a-r">240</td></tr>
+</table>
+
+<div class="cols2">
+  <div class="c60">
+    <h3>Choix de modélisation</h3>
+    <ul class="small" style="font-size:8.15pt; margin-bottom:0">
+      <li><b>Constellation</b> : deux faits partagent <span class="mono">DimEtudiant</span>, <span class="mono">DimFiliere</span> et <span class="mono">DimPeriode</span> ; <span class="mono">DimModule</span> est propre au fait de résultats. Les analyses croisent les deux faits via les dimensions conformes (drill-across).</li>
+      <li><b>Consolidation</b> : notes CC/TP, examen et assiduité sont regroupés dans <span class="mono">FactResultatModule</span> (même grain inscription &times; module) pour éviter des faits redondants ; les identifiants sources sont conservés.</li>
+      <li><b>Note finale</b> : <span class="mono">NoteFinaleModule = 0,30&times;CC + 0,20&times;TP + 0,50&times;Examen</span> uniquement si les trois notes numériques sont présentes ; si une note est <span class="mono">ABS</span> ou <span class="mono">NULL</span>, la finale reste <span class="mono">NULL</span> et le statut est conservé (<span class="mono">StatutTP</span>, <span class="mono">StatutExamen</span>).</li>
+      <li><b>Périodes</b> : S1 &#8594; S4 <span class="mono">Cloturee</span> ; S5 <span class="mono">En_cours</span> (examen et finale <span class="mono">NULL</span>).</li>
+    </ul>
+  </div>
+  <div class="c40">
+    <h3>Chargement PDI</h3>
+    <p class="small" style="font-size:8.05pt; text-align:left; margin-bottom:0">Dimensions : <span class="mono">dim_filiere.ktr</span>, <span class="mono">dim_etudiant.ktr</span>, <span class="mono">dim_module.ktr</span>, <span class="mono">dim_periode.ktr</span> (lecture <span class="mono">stg.*</span>, lookup, <b>Insert / Update</b>). Faits : <span class="mono">fact_inscription.ktr</span> et <span class="mono">fact_resultat_module.ktr</span>, qui unit notes, assiduité et examens au grain inscription &times; module, résout les clés par lookup et route les références introuvables vers les rejets. <b>Aucun <span class="mono">INSERT</span> manuel.</b></p>
+  </div>
+</div>
+
+<h3>Contrôles SQL post-chargement (<span class="mono">07_controles_dw_post_load.sql</span>)</h3>
+<table class="tbl compact small-tbl">
+  <tr><th style="width:58%">Contrôle</th><th>Valeur attendue = observée</th><th class="a-c" style="width:9%">Verdict</th></tr>
+  <tr><td>Comptages <span class="mono">dbo</span> : DimFiliere / DimEtudiant / DimModule / DimPeriode / FactInscription / FactResultatModule / FactPredictionResultat</td><td>4 / 240 / 80 / 5 / 1 200 / 4 800 / 240</td><td class="a-c ok">OK</td></tr>
+  <tr><td>Réconciliation du grain résultat : <span class="mono">UNION</span> Notes 4 795 / Assiduité 4 794 / Examens 3 838</td><td>4 800</td><td class="a-c ok">OK</td></tr>
+  <tr><td>Références orphelines (faits &#8594; dimensions) &middot; notes hors [0,20] &middot; absences incohérentes</td><td>0 &middot; 0 &middot; 0</td><td class="a-c ok">OK</td></tr>
+  <tr><td>Statuts <span class="mono">ABS</span> : TP &middot; Examen &middot; CC</td><td>6 &middot; 3 &middot; 0</td><td class="a-c ok">OK</td></tr>
+  <tr><td>Valeurs <span class="mono">NULL</span> : NoteCC &middot; NoteTP &middot; NoteExamen &middot; NoteFinaleModule</td><td>14 &middot; 11 &middot; 967 &middot; 985</td><td class="a-c ok">OK</td></tr>
+  <tr><td>Semestre S5 (<span class="mono">En_cours</span>) : lignes &middot; examen NULL &middot; finale NULL</td><td>960 &middot; 960 &middot; 960</td><td class="a-c ok">OK</td></tr>
+  <tr><td>Assiduité : <span class="mono">SUM(NbSeances)</span> &middot; <span class="mono">SUM(NbAbsences)</span> &middot; taux global</td><td>72 024 &middot; 8 687 &middot; 12,06 %</td><td class="a-c ok">OK</td></tr>
+</table>
+<div class="proof" style="margin-bottom:0; padding:1.9mm 3mm"><b>Idempotence / rejeu :</b> staging vidé puis rechargé, dimensions et faits en upsert &#8594; un second passage donne les mêmes comptages. <span class="mono">JB_Master_CampusPulse.kjb</span> exécuté de bout en bout : toutes les entrées <span class="mono">[true]</span>, <span class="mono">Erreurs=0</span> (log <span class="mono">logs/run_master_kitchen.log</span>).</div>

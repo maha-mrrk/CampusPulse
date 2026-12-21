@@ -1,0 +1,59 @@
+<!-- ============ PARTIE E : REPORTING ============ -->
+<div class="pb"></div>
+<div class="sec-head">
+  <div class="sec-num">7</div>
+  <div class="sec-titles">
+    <div class="sec-eyebrow">Partie E &middot; Reporting opérationnel</div>
+    <div class="sec-title">Pentaho Report Designer &mdash; 2 rapports JDBC paramétrés</div>
+  </div>
+</div>
+<p>Deux rapports natifs Pentaho Report Designer 9.4 sont livrés dans <span class="mono">05_Pentaho_Reporting/</span>. Ils lisent le Data Warehouse <b>directement en JDBC</b> (driver <span class="mono">com.microsoft.sqlserver.jdbc.SQLServerDriver</span>, URL <span class="mono">jdbc:sqlserver://localhost:1435;databaseName=CampusPulse_DW;encrypt=true;trustServerCertificate=true;integratedSecurity=true</span>) : aucune saisie manuelle, aucun fichier de données embarqué, aucun champ alimenté hors SQL. Le <span class="mono">dataschema</span> est vide et toutes les valeurs affichées proviennent de la requête <span class="mono">sql-ds.xml</span> exécutée à l'ouverture. Les fichiers <span class="mono">.prpt</span> s'ouvrent dans l'interface Report Designer ; le rendu PDF a été produit en mode <b>headless</b> par le moteur Pentaho Reporting 9.4 (<span class="mono">scripts/PrdRender.java</span>, Java 21) à partir des bundles XML générés par <span class="mono">scripts/generer_prpt.py</span>.</p>
+
+<div class="proof">
+  <b>Dispositif de vérification</b> (<span class="mono">scripts/verifier_rapports.py</span> &rarr; <span class="mono">verification_rapports.md</span>) : la requête SQL embarquée dans chaque <span class="mono">.prpt</span> est exécutée directement sur <span class="mono">CampusPulse_DW</span> (ODBC Driver 17, authentification Windows) avec les mêmes paramètres que le rendu ; le texte du PDF exporté est extrait (pymupdf) et chaque ligne du tableau est comparée colonne par colonne à la valeur SQL. Les tests de filtre sont rendus dans des PDF séparés (<span class="mono">apercus/Test_R1_filtre_2025-2026_S3.pdf</span>, <span class="mono">apercus/Test_R2_filtre_INFO_S4.pdf</span>). <b>Résultat global : CONFORME.</b>
+</div>
+
+<h3>Rapport 1 &mdash; Performance académique par année, semestre et filière</h3>
+<div class="cols2">
+  <div class="c60">
+    <table class="tbl compact small-tbl">
+      <tr><th style="width:34%">Élément</th><th>Description</th></tr>
+      <tr><td>Fichiers livrés</td><td><span class="mono">Rapport1_Performance_Academique.prpt</span> (8 440 octets) &rarr; <span class="mono">.pdf</span> (70 815 octets, <b>1 page</b> A4 portrait)</td></tr>
+      <tr><td>Paramètres (listes déroulantes SQL)</td><td><span class="mono">p_annee</span> : TOUTES, 2024-2025, 2025-2026, 2026-2027 &middot; <span class="mono">p_semestre</span> : TOUS, S1 &#8594; S5</td></tr>
+      <tr><td>Structure</td><td>Groupements imbriqués <b>Année &#8594; Semestre</b> ; tableau de 8 colonnes (Code, Filière, Inscrits, Moyenne finale, Taux d'absence, Modules admis, Modules évalués, Taux de réussite) ; bandeaux de groupe et de filière ; en-tête/pied avec titre et numérotation <span class="mono">Page $(PageofPages)</span></td></tr>
+      <tr><td>Graphique</td><td>Barres groupées (<span class="mono">CategorySetDataCollector</span>) en pied de rapport : moyenne finale par semestre et par filière, échelle 0&#8211;16, légende en bas ; S5 sans barre (moyenne n.d.)</td></tr>
+      <tr><td>Volumétrie</td><td>20 lignes = 4 filières &times; 5 semestres ; total inscriptions 1 200 ; modules évalués 3 815 ; modules admis 1 567</td></tr>
+      <tr><td class="ok">Vérification</td><td class="ok">20 / 20 lignes conformes au SQL ; filtre 2025-2026 / S3 : 4 / 4 lignes conformes</td></tr>
+    </table>
+    <p class="small" style="font-size:8.1pt; margin-bottom:0"><b>Lecture :</b> à S1&#8211;S4, ENER domine (11,56 &#8594; 11,92 de moyenne finale ; 46,8 &#8594; 48,5 % de réussite module) devant LOG, INFO puis INDUS (10,43 &#8594; 10,91 ; 30,25 &#8594; 38,49 %). En S5 (<span class="mono">En_cours</span>), la moyenne finale et le taux de réussite sont affichés <b>n.d.</b> (examen non saisi, colonnes <span class="mono">NULL</span>), les modules admis/évalués valent 0 et le taux d'absence reste calculé (9,82 % &#8594; 12,67 %).</p>
+  </div>
+  <div class="c40">
+    <div class="fig-wrap" style="margin-top:0">
+      <img class="fig bordered" src="file:///C:/CampusPulse/05_Pentaho_Reporting/apercus/R1_page1.png" alt="Rapport 1 — page 1" style="width:96%">
+      <div class="cap"><b>Figure 3</b> &mdash; Rapport 1 exporté en PDF (page 1/1) : tableau groupé Année &#8594; Semestre, notes n.d. en S5 et graphique comparatif des filières.</div>
+    </div>
+  </div>
+</div>
+
+<h3 style="margin-top:1mm">Preuves des tests de filtre</h3>
+<div class="cols2" style="align-items:flex-start; gap:3.4mm">
+  <div style="flex:0 0 32mm">
+    <div class="fig-wrap" style="margin:0">
+      <img class="fig bordered" src="file:///C:/CampusPulse/05_Pentaho_Reporting/apercus/R1_filtre_page1.png" alt="R1 filtré 2025-2026 S3" style="width:32mm">
+      <div class="cap" style="font-size:7.1pt"><b>Figure 5</b> &mdash; R1 filtré : 2025-2026 / S3.</div>
+    </div>
+  </div>
+  <div style="flex:0 0 32mm">
+    <div class="fig-wrap" style="margin:0">
+      <img class="fig bordered" src="file:///C:/CampusPulse/05_Pentaho_Reporting/apercus/R2_filtre_page1.png" alt="R2 filtré INFO S4" style="width:32mm">
+      <div class="cap" style="font-size:7.1pt"><b>Figure 6</b> &mdash; R2 filtré : INFO / S4.</div>
+    </div>
+  </div>
+  <div style="flex:1">
+    <div class="keybox" style="font-size:7.75pt; margin-top:0; padding:2mm 2.6mm; line-height:1.34">
+      <b>Filtre R1</b> (<span class="mono">p_annee = 2025-2026</span>, <span class="mono">p_semestre = S3</span>) : 4 lignes, toutes conformes &mdash; ENER 11,92 / 10,77 % / 115 admis / 237 évalués / 48,52 % &middot; INDUS 10,92 / 11,99 % / 87 / 240 / 36,25 % &middot; INFO 11,12 / 12,44 % / 100 / 238 / 42,02 % &middot; LOG 11,52 / 11,40 % / 105 / 239 / 43,93 %.<br>
+      <b>Filtre R2</b> (<span class="mono">p_filiere = INFO</span>, <span class="mono">p_semestre = S4</span>) : 4 lignes, toutes conformes &mdash; 462 absences / 3 548 séances = 13,02 %, moyenne des moyennes finales 11,55 / 20.<br>
+      <span class="tag tag-ok" style="font-size:6.6pt">Conclusion</span> Les valeurs des PDF exportés correspondent exactement aux requêtes SQL exécutées sur le Data Warehouse.
+    </div>
+  </div>
+</div>

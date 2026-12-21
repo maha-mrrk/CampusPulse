@@ -1,0 +1,69 @@
+<!-- ============ SOMMAIRE + CONTEXTE + ARCHITECTURE ============ -->
+<div class="sec-head">
+  <div class="sec-num">&#9776;</div>
+  <div class="sec-titles">
+    <div class="sec-eyebrow">Navigation</div>
+    <div class="sec-title">Sommaire</div>
+  </div>
+</div>
+<div class="toc">
+  <div class="t-item"><span class="t-num">1.</span><span class="t-title">Contexte et objectifs</span><span class="t-pg">p. 2</span></div>
+  <div class="t-item"><span class="t-num">7.</span><span class="t-title">Partie E &mdash; Reporting Pentaho Report Designer</span><span class="t-pg">p. 8</span></div>
+  <div class="t-item"><span class="t-num">2.</span><span class="t-title">Architecture de la solution</span><span class="t-pg">p. 2</span></div>
+  <div class="t-item"><span class="t-num">8.</span><span class="t-title">Partie F &mdash; Data Mining : classification</span><span class="t-pg">p. 10</span></div>
+  <div class="t-item"><span class="t-num">3.</span><span class="t-title">Partie A &mdash; Audit et qualité des données</span><span class="t-pg">p. 3</span></div>
+  <div class="t-item"><span class="t-num">9.</span><span class="t-title">Partie G &mdash; Prédiction S5 et réintégration</span><span class="t-pg">p. 11</span></div>
+  <div class="t-item"><span class="t-num">4.</span><span class="t-title">Partie B &mdash; ETL Pentaho (staging)</span><span class="t-pg">p. 4</span></div>
+  <div class="t-item"><span class="t-num">10.</span><span class="t-title">Questions d'analyse du CDC</span><span class="t-pg">p. 12</span></div>
+  <div class="t-item"><span class="t-num">5.</span><span class="t-title">Partie C &mdash; Data Warehouse SQL Server</span><span class="t-pg">p. 5</span></div>
+  <div class="t-item"><span class="t-num">11.</span><span class="t-title">Limites et précautions</span><span class="t-pg">p. 12</span></div>
+  <div class="t-item"><span class="t-num">6.</span><span class="t-title">Partie D &mdash; Analyse OLAP (Power BI)</span><span class="t-pg">p. 6</span></div>
+  <div class="t-item"><span class="t-num">12.</span><span class="t-title">Reproductibilité et conclusion</span><span class="t-pg">p. 12</span></div>
+</div>
+
+<div class="sec-head" style="margin-top:4.2mm">
+  <div class="sec-num">1</div>
+  <div class="sec-titles">
+    <div class="sec-eyebrow">Cadrage</div>
+    <div class="sec-title">Contexte et objectifs</div>
+  </div>
+</div>
+<p><strong>CampusPulse</strong> est un établissement d'enseignement supérieur <strong>fictif</strong> qui gère la scolarité, la pédagogie, l'assiduité et les examens de ses étudiants à travers <strong>8 fichiers Excel hétérogènes</strong> (14 985 lignes, 43 champs) : filières, étudiants, modules, périodes, inscriptions, notes CC/TP, assiduité et examens finaux. Les données sont simulées de bout en bout : aucun étudiant réel n'est décrit et aucune décision individuelle ne peut en être tirée.</p>
+<p>L'objectif est de construire une <strong>chaîne décisionnelle complète</strong>, de la source brute jusqu'à la prédiction : auditer et nettoyer les données, alimenter un Data Warehouse en étoile/constellation par ETL, restituer l'information observée (Power BI, Pentaho Report Designer) puis prédire les résultats du semestre en cours (S5) et réintégrer ces prédictions dans le DW.</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">14 956</div><div class="l">lignes nettoyées<br>(sur 14 985)</div></div>
+  <div class="kpi teal"><div class="v">4 800</div><div class="l">résultats module<br>dans le DW</div></div>
+  <div class="kpi gold"><div class="v">2 + 4</div><div class="l">faits + dimensions<br>constellation</div></div>
+  <div class="kpi green"><div class="v">93,33 %</div><div class="l">accuracy test<br>temporel S4</div></div>
+  <div class="kpi red"><div class="v">119 / 240</div><div class="l">inscriptions S5<br>prédites admises</div></div>
+</div>
+
+<p><strong>Contraintes et règles respectées</strong> : données fictives ; aucune modification des fichiers sources ni des fichiers nettoyés ; Data Warehouse chargé uniquement par Pentaho PDI (aucun <span class="mono">INSERT</span> manuel ni script Python) ; tables jamais supprimées/recréées ; <span class="mono">ABS</span> conservé comme statut d'absence et jamais converti en 0 ; notes d'examen et finales S5 laissées à <span class="mono">NULL</span> ; aucune variable post-examen dans les features ML (pas de fuite) ; chaque résultat est prouvé par un comptage, un journal ou une capture.</p>
+
+<div class="sec-head" style="margin-top:4.2mm">
+  <div class="sec-num">2</div>
+  <div class="sec-titles">
+    <div class="sec-eyebrow">Vue d'ensemble</div>
+    <div class="sec-title">Architecture de la solution</div>
+  </div>
+</div>
+<div class="pipeline">
+  <div class="pipe-box src"><span class="pb-t">8 fichiers Excel</span><span class="pb-i">sources brutes<br>14 985 lignes</span></div>
+  <div class="pipe-arrow">&#10140;</div>
+  <div class="pipe-box src"><span class="pb-t">Qualité des données</span><span class="pb-i">nettoyage, rejets tracés<br>14 956 lignes conservées</span></div>
+  <div class="pipe-arrow">&#10140;</div>
+  <div class="pipe-box etl"><span class="pb-t">Pentaho PDI 9.4</span><span class="pb-i">8 flux <span class="mono">stg_*.ktr</span><br>4 dims + 2 faits (upsert)</span></div>
+  <div class="pipe-arrow">&#10140;</div>
+  <div class="pipe-box dw"><span class="pb-t">SQL Server 2022</span><span class="pb-i"><span class="mono">CampusPulse_DW</span><br>stg / etl / dbo</span></div>
+  <div class="pipe-arrow">&#10140;</div>
+  <div class="pipe-box use"><span class="pb-t">Power BI</span><span class="pb-i">modèle, DAX<br>dashboard OLAP</span></div>
+</div>
+<div class="pipeline" style="margin-top:-1mm">
+  <div class="pipe-box use"><span class="pb-t">Pentaho Report Designer 9.4</span><span class="pb-i">2 rapports JDBC paramétrés (performance, assiduité)</span></div>
+  <div class="pipe-arrow">&#10140;</div>
+  <div class="pipe-box use"><span class="pb-t">Python / scikit-learn</span><span class="pb-i">classification supervisée, comparaison de modèles, prédiction S5</span></div>
+  <div class="pipe-arrow">&#10140;</div>
+  <div class="pipe-box etl"><span class="pb-t">Réintégration PDI</span><span class="pb-i"><span class="mono">load_predictions_s5.ktr</span> &#8594; <span class="mono">FactPredictionResultat</span> (240 lignes)</span></div>
+</div>
+<p class="small"><strong>Composants et environnement</strong> : Pentaho Data Integration 9.4 (<span class="mono">D:\Pentaho\data-integration</span>, exécution <span class="mono">Pan/Kitchen</span>) &middot; Pentaho Report Designer 9.4 (<span class="mono">D:\Pentaho\report-designer</span>, rendu headless Java 21) &middot; SQL Server 2022 Express, instance <span class="mono">CAMPUSPULSE</span>, port <span class="mono">1435</span>, base <span class="mono">CampusPulse_DW</span> (version 16.0.1000.6) &middot; Power BI Desktop &middot; Python 3.12 (pandas, scikit-learn, matplotlib).</p>

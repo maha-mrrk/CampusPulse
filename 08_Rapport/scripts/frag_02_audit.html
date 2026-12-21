@@ -1,0 +1,64 @@
+<!-- ============ PARTIE A ============ -->
+<div class="pb"></div>
+<div class="sec-head">
+  <div class="sec-num">3</div>
+  <div class="sec-titles">
+    <div class="sec-eyebrow">Partie A &middot; Fondations</div>
+    <div class="sec-title">Audit et qualité des données</div>
+  </div>
+</div>
+<p>Huit sources Excel ont été auditées : structure, clés, grain, relations et anomalies. Les fichiers originaux (<span class="mono">sources/</span>) n'ont jamais été modifiés : le nettoyage produit des copies dans <span class="mono">01_Analyse/donnees_nettoyees/</span> (un fichier <span class="mono">*_nettoye.xlsx</span> par source, des fichiers <span class="mono">*_rejets.xlsx</span> et un <span class="mono">rapport_nettoyage.xlsx</span>).</p>
+
+<div class="cols2">
+  <div class="c40">
+    <h3>Anomalies repérées à l'audit initial</h3>
+    <table class="tbl small-tbl compact">
+      <tr><th style="width:23%">Source</th><th>Anomalies observées</th></tr>
+      <tr><td><b>Assiduité</b></td><td>6 identifiants dupliqués, 6 doublons du couple inscription/module, 4 absences &gt; séances, 3 lignes entièrement dupliquées, 3 <span class="mono">NbAbsences</span> manquantes, 2 absences négatives</td></tr>
+      <tr><td><b>Examens</b></td><td>4 identifiants dupliqués, 4 doublons du couple, 3 valeurs non numériques, 2 lignes dupliquées, 2 notes manquantes, 2 notes hors [0,20]</td></tr>
+      <tr><td><b>Inscriptions</b></td><td>8 identifiants dupliqués, 4 lignes entièrement dupliquées, 2 références étudiantes inconnues</td></tr>
+      <tr><td><b>Notes CC/TP</b></td><td>9 <span class="mono">NoteCC</span> manquantes, 8 identifiants dupliqués, 8 doublons du couple, 6 <span class="mono">NoteTP</span> non numériques (dont <span class="mono">ABS</span> légitimes), 4 lignes dupliquées, 3 <span class="mono">NoteCC</span> et 2 <span class="mono">NoteTP</span> hors [0,20]</td></tr>
+    </table>
+    <p class="small muted">Ces constats se chevauchent : ils ne se cumulent pas directement en lignes rejetées.</p>
+  </div>
+  <div class="c60">
+    <h3>Règles de qualité appliquées</h3>
+    <ul class="small" style="font-size:8.3pt; margin-bottom:2mm">
+      <li><b>Doublons exacts</b> : suppression des répétitions strictement identiques (une occurrence conservée).</li>
+      <li><b>Clé primaire ou grain métier dupliqué</b> (couple <span class="mono">IDInscription &times; CodeModule</span> ou identifiant en conflit) : mise en quarantaine, aucun choix arbitraire.</li>
+      <li><b>Notes numériques hors [0,20]</b> et <b>valeurs non numériques</b> : rejet, <b>sauf <span class="mono">ABS</span></b> conservé explicitement comme statut d'absence (jamais converti en 0).</li>
+      <li><b>Notes manquantes</b> : conservées à vide et tracées (elles deviendront <span class="mono">NULL</span> dans le DW).</li>
+      <li><b>Absences négatives ou supérieures aux séances</b>, <b>références étrangères inconnues</b> : rejet de la ligne dépendante.</li>
+      <li><b>Normalisation</b> des champs texte (espaces superflus), <b>dates invalides</b> en quarantaine, <b>traçabilité</b> des motifs de rejet et contrôles après traitement.</li>
+    </ul>
+    <p class="small" style="margin-bottom:0; text-align:left">La stratégie complète est documentée dans <span class="mono">01_Analyse/strategie_qualite_donnees.xlsx</span> ; le nettoyage est exécuté par <span class="mono">01_Analyse/scripts/nettoyer_sources.py</span>.</p>
+  </div>
+</div>
+
+<h3>Bilan avant / après nettoyage</h3>
+<table class="tbl">
+  <tr>
+    <th>Source</th>
+    <th class="a-r">Lignes initiales</th>
+    <th class="a-r">Lignes conservées</th>
+    <th class="a-r">Lignes rejetées</th>
+    <th class="a-r">Doublons exacts supprimés</th>
+    <th>Devenir dans le DW</th>
+  </tr>
+  <tr><td>Filieres</td><td class="a-r">4</td><td class="a-r">4</td><td class="a-r">0</td><td class="a-r">0</td><td><span class="mono">DimFiliere</span> (4)</td></tr>
+  <tr><td>Etudiants</td><td class="a-r">240</td><td class="a-r">240</td><td class="a-r">0</td><td class="a-r">0</td><td><span class="mono">DimEtudiant</span> (240)</td></tr>
+  <tr><td>Modules</td><td class="a-r">80</td><td class="a-r">80</td><td class="a-r">0</td><td class="a-r">0</td><td><span class="mono">DimModule</span> (80)</td></tr>
+  <tr><td>Periodes</td><td class="a-r">5</td><td class="a-r">5</td><td class="a-r">0</td><td class="a-r">0</td><td><span class="mono">DimPeriode</span> (5)</td></tr>
+  <tr><td>Inscriptions</td><td class="a-r">1 206</td><td class="a-r">1 200</td><td class="a-r">2</td><td class="a-r">4</td><td><span class="mono">FactInscription</span> (1 200)</td></tr>
+  <tr><td>Notes (CC/TP)</td><td class="a-r">4 805</td><td class="a-r">4 795</td><td class="a-r">6</td><td class="a-r">4</td><td><span class="mono">FactResultatModule</span> (union)</td></tr>
+  <tr><td>Assiduite</td><td class="a-r">4 803</td><td class="a-r">4 794</td><td class="a-r">6</td><td class="a-r">3</td><td><span class="mono">FactResultatModule</span> (union)</td></tr>
+  <tr><td>Examens</td><td class="a-r">3 842</td><td class="a-r">3 838</td><td class="a-r">2</td><td class="a-r">2</td><td><span class="mono">FactResultatModule</span> (union)</td></tr>
+  <tr class="total"><td>Total</td><td class="a-r">14 985</td><td class="a-r">14 956</td><td class="a-r">16</td><td class="a-r">13</td><td>DW : 6 tables de faits/dimensions (7 avec prédictions)</td></tr>
+</table>
+<p class="small"><b>Lecture :</b> 14 985 &minus; 14 956 = 29 lignes retirées = 16 lignes rejetées (isolées dans les fichiers <span class="mono">*_rejets.xlsx</span>) + 13 doublons exacts supprimés.</p>
+
+<h3>Contrôles après nettoyage</h3>
+<div class="proof">
+  <b>Résultats des contrôles qualité (fichier <span class="mono">controle_qualite_apres.xlsx</span> et <span class="mono">controle_relations_grain.xlsx</span>) :</b> 0 clé primaire nulle ou dupliquée &middot; 0 doublon exact résiduel &middot; 0 référence orpheline &middot; 0 doublon de grain <span class="mono">(IDInscription, CodeModule)</span> &middot; 0 note hors [0,20] &middot; 0 incohérence d'assiduité (absences négatives ou &gt; séances) &middot; <b><span class="mono">ABS</span> conservés : 6 en <span class="mono">NoteTP</span> + 3 en <span class="mono">NoteExamen</span></b>.
+</div>
+<div class="note"><b>Pourquoi conserver <span class="mono">ABS</span> ?</b> Une absence à un examen ou à un TP n'est pas une note de zéro : la convertir en 0 fausserait les moyennes et la règle de calcul de la note finale. Dans le DW, <span class="mono">ABS</span> devient un statut (<span class="mono">StatutTP = 'ABS'</span>, <span class="mono">StatutExamen = 'ABS'</span>) accompagné d'une note <span class="mono">NULL</span>, et la note finale du module reste <span class="mono">NULL</span>.</div>
